@@ -38,6 +38,8 @@ export type ResultCard = {
   institute: string;
 
   examTitle: string;
+  /** Year shown on the left rail; kept in step with `examTitle`. */
+  sessionYear: string;
 
   /** Optional swap points for the real board assets. SVG placeholders render when absent. */
   photoUrl?: string;

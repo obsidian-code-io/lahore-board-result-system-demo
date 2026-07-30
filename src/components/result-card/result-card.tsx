@@ -52,7 +52,7 @@ export function ResultCardSheet({
         <Guilloche size={170} />
       </div>
 
-      <LeftRail logoUrl={result.logoUrl} />
+      <LeftRail logoUrl={result.logoUrl} sessionYear={result.sessionYear} />
       <CardHeader examTitle={result.examTitle} />
       <CandidateTable result={result} />
       <IdentityPanel result={result} showQr={showQr} qrSvg={qrSvg} />

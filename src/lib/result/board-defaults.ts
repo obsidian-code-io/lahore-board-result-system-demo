@@ -8,6 +8,8 @@
  */
 export const BOARD_DEFAULTS = {
   examTitle: "SSC FIRST ANNUAL EXAMINATION, 2016",
+  /** Printed on the left rail; keep in step with the year in `examTitle`. */
+  sessionYear: "2016",
   group: "Science",
   district: "Lahore",
   category: "Regular",

@@ -96,7 +96,14 @@ function RailCaption({
  * The panel stops at y 504.5 so the marks table can run the full width of the
  * sheet underneath it.
  */
-export function LeftRail({ logoUrl }: { logoUrl?: string }) {
+export function LeftRail({
+  logoUrl,
+  sessionYear,
+}: {
+  logoUrl?: string;
+  /** Kept in step with the exam title so the sheet never shows two different years. */
+  sessionYear: string;
+}) {
   return (
     <div
       style={{
@@ -132,7 +139,7 @@ export function LeftRail({ logoUrl }: { logoUrl?: string }) {
         cardY={303}
         fontSize={13.5}
         lineHeight={1.3}
-        lines={["BISE", "Lahore", "2026"]}
+        lines={["BISE", "Lahore", sessionYear]}
       />
 
       {/* Gold security shield */}
