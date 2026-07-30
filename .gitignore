@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Access source data — contains candidate PII, and ACE writes a .laccdb lock beside it
+/data/
+*.laccdb

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 
+import { PrintToolbar } from "@/components/result-card/print-toolbar";
 import { ResultCardSheet } from "@/components/result-card/result-card";
 import { getResultById } from "@/lib/result/data";
 
@@ -45,7 +46,10 @@ export default async function ResultPage({
 
   return (
     <main className="result-stage">
-      <ResultCardSheet result={result} showQr={showQr} qrSvg={qrSvg} />
+      <div className="result-stage-inner">
+        <PrintToolbar />
+        <ResultCardSheet result={result} showQr={showQr} qrSvg={qrSvg} />
+      </div>
     </main>
   );
 }

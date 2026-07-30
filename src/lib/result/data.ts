@@ -1,211 +1,107 @@
-import type { GradeBand, ResultCard } from "./types";
+import "server-only";
 
-export const GRADE_BANDS: GradeBand[] = [
-  { range: "90-100", letter: "A+" },
-  { range: "87-89", letter: "A" },
-  { range: "82-86", letter: "B+" },
-  { range: "77-81", letter: "B" },
-  { range: "70-76", letter: "C+" },
-  { range: "60-69", letter: "C" },
-  { range: "50-59", letter: "D+" },
-  { range: "40-49", letter: "D" },
-  { range: "33-39", letter: "E" },
-  { range: "32&BELOW", letter: "F" },
-];
+import { mapRecord } from "./map-record";
+import rawRecords from "./results.json";
+import type { RawResultRow } from "./source-types";
+import type { PassFail, ResultCard } from "./types";
 
-const CONTACT = {
-  website: "www.biselahore.com",
-  phone: "042-99200192-97",
-  email: "info@biselahore.com",
-} as const;
+export { GRADE_BANDS } from "./grade";
 
-const VERIFY_STEPS = [
-  "Visit eportal.biselahore.com",
-  "Enter Roll Number and apply for verification.",
-  "Download verified Certificate and scan the QR Code.",
-];
+/** One row of the listing table — deliberately narrower than a full ResultCard. */
+export type ResultSummary = {
+  rollNo: string;
+  name: string;
+  fatherName: string;
+  registrationNo: string;
+  obtainedMarks: number;
+  totalMarks: number;
+  percentage: number;
+  grade: string;
+  result: PassFail;
+};
 
-const RECORDS: ResultCard[] = [
-  {
-    id: "103789",
-    rollNo: "103789",
-    name: "Atta Ur Rehman Virk",
-    bForm: "35404-2145070-7",
-    fatherName: "Zulfiqar Ali",
-    fatherCnic: "35404-8312515-8",
-    dateOfBirth: "01.12.1993",
-    registrationNo: "69838-SP.04-2020",
-    group: "Science",
-    district: "Sheikhupura",
-    category: "Regular",
-    institute: "Govt. Boys High School, Sheikhupura",
+export type ResultPage = {
+  rows: ResultSummary[];
+  /** 1-based and already clamped into range. */
+  page: number;
+  perPage: number;
+  totalRows: number;
+  /** Always at least 1, so an empty set never reads "Page 1 of 0". */
+  totalPages: number;
+  /** True when the requested page was out of range and got clamped. */
+  clamped: boolean;
+};
 
-    examTitle: "SSC FIRST ANNUAL EXAMINATION, 2026",
+// Mapped once per server process. Module init is the natural memo here.
+const ORDERED: ResultCard[] = (rawRecords as RawResultRow[]).map(mapRecord);
+const BY_ROLL_NO = new Map(ORDERED.map((record) => [record.rollNo, record]));
 
-    barcodeValue: "69838-42061-2026",
-    verifyUrl: "https://eportal.biselahore.com/verify/103789",
-    dateOfIssue: "06 Aug 2026",
-    showQr: true,
-
-    subjects: [
-      {
-        sr: 1,
-        subject: "Translation of Holy Quran",
-        maxTheory1: 50,
-        maxTheory2: 50,
-        maxPractical: null,
-        maxTotal: 100,
-        gotTheory1: 49,
-        gotTheory2: 49,
-        gotTotal: 98,
-        grade: "A+",
-        status: "PASS",
-      },
-      {
-        sr: 2,
-        subject: "Urdu (Compulsory)",
-        maxTheory1: 75,
-        maxTheory2: 75,
-        maxPractical: null,
-        maxTotal: 150,
-        gotTheory1: 73,
-        gotTheory2: 71,
-        gotTotal: 144,
-        grade: "A+",
-        status: "PASS",
-      },
-      {
-        sr: 3,
-        subject: "English",
-        maxTheory1: 75,
-        maxTheory2: 75,
-        maxPractical: null,
-        maxTotal: 150,
-        gotTheory1: 71,
-        gotTheory2: 74,
-        gotTotal: 145,
-        grade: "A+",
-        status: "PASS",
-      },
-      {
-        sr: 4,
-        subject: "Islamiyat (Compulsory)",
-        maxTheory1: 50,
-        maxTheory2: 50,
-        maxPractical: null,
-        maxTotal: 100,
-        gotTheory1: 42,
-        gotTheory2: 41,
-        gotTotal: 83,
-        grade: "B+",
-        status: "PASS",
-      },
-      {
-        sr: 5,
-        subject: "Pakistan Studies",
-        maxTheory1: 50,
-        maxTheory2: 50,
-        maxPractical: null,
-        maxTotal: 100,
-        gotTheory1: 43,
-        gotTheory2: 45,
-        gotTotal: 88,
-        grade: "B+",
-        status: "PASS",
-      },
-      {
-        sr: 6,
-        subject: "Mathematics",
-        maxTheory1: 75,
-        maxTheory2: 75,
-        maxPractical: null,
-        maxTotal: 150,
-        gotTheory1: 69,
-        gotTheory2: 69,
-        gotTotal: 134,
-        grade: "B+",
-        status: "PASS",
-      },
-      {
-        sr: 7,
-        subject: "Physics",
-        maxTheory1: 60,
-        maxTheory2: 60,
-        maxPractical: 30,
-        maxTotal: 150,
-        gotTheory1: 58,
-        gotTheory2: 59,
-        gotTotal: 117,
-        grade: "B",
-        status: "PASS",
-      },
-      {
-        sr: 8,
-        subject: "Chemistry",
-        maxTheory1: 60,
-        maxTheory2: 60,
-        maxPractical: 30,
-        maxTotal: 150,
-        gotTheory1: 53,
-        gotTheory2: 55,
-        gotTotal: 108,
-        grade: "C+",
-        status: "PASS",
-      },
-      {
-        sr: 9,
-        subject: "Computer Science",
-        maxTheory1: 60,
-        maxTheory2: 60,
-        maxPractical: 30,
-        maxTotal: 150,
-        gotTheory1: 51,
-        gotTheory2: 53,
-        gotTotal: 104,
-        grade: "C",
-        status: "PASS",
-      },
-    ],
-
-    totalMarks: 1200,
-    obtainedMarks: 1021,
-    grade: "A",
-    result: "PASS",
-    percentage: 85.08,
-    passingCriteria: "33%",
-
-    gradeBands: GRADE_BANDS,
-    verifySteps: VERIFY_STEPS,
-    contact: CONTACT,
-  },
-];
-
-/**
- * Stands in for a real lookup while there is only one seeded record, so any roll number
- * renders a card during development. The roll number and the codes derived from it track
- * whatever was requested; everything else mirrors the sample.
- */
-function previewRecord(id: string): ResultCard {
-  const sample = RECORDS[0];
+function toSummary(record: ResultCard): ResultSummary {
   return {
-    ...sample,
-    id,
-    rollNo: id,
-    verifyUrl: `https://eportal.biselahore.com/verify/${id}`,
+    rollNo: record.rollNo,
+    name: record.name,
+    fatherName: record.fatherName,
+    registrationNo: record.registrationNo,
+    obtainedMarks: record.obtainedMarks,
+    totalMarks: record.totalMarks,
+    percentage: record.percentage,
+    grade: record.grade,
+    result: record.result,
   };
 }
 
 /**
- * The single data seam for the result card. Swap the body for a database or API call
- * without touching any component.
+ * Stands in for a real lookup so any roll number renders a card during development.
+ * The roll number and the codes derived from it track whatever was requested;
+ * everything else mirrors the first real record.
+ */
+function previewRecord(id: string): ResultCard {
+  const sample = ORDERED[0];
+  return {
+    ...sample,
+    id,
+    rollNo: id,
+    verifyUrl: `${sample.verifyUrl.replace(/\/[^/]*$/, "")}/${id}`,
+  };
+}
+
+/**
+ * The single data seam for the result card. Swap these bodies for a database or API
+ * call without touching any component — that is why they stay async despite the
+ * synchronous bodies.
  *
- * An unknown roll number must never resolve in production — a result card that renders
- * for an ID the board does not hold is a forgery vector. The preview fallback is
- * therefore development-only.
+ * An unknown roll number must never resolve in production: a card that renders for an
+ * ID the board does not hold is a forgery vector. The preview fallback is dev-only.
  */
 export async function getResultById(id: string): Promise<ResultCard | null> {
-  const match = RECORDS.find((record) => record.id === id);
+  const match = BY_ROLL_NO.get(id);
   if (match) return match;
 
   return process.env.NODE_ENV === "production" ? null : previewRecord(id);
+}
+
+export async function getResultCount(): Promise<number> {
+  return ORDERED.length;
+}
+
+export async function listResults({
+  page,
+  perPage,
+}: {
+  page: number;
+  perPage: number;
+}): Promise<ResultPage> {
+  const totalRows = ORDERED.length;
+  const totalPages = Math.max(1, Math.ceil(totalRows / perPage));
+  const clampedPage = Math.min(Math.max(1, page), totalPages);
+  const start = (clampedPage - 1) * perPage;
+
+  return {
+    rows: ORDERED.slice(start, start + perPage).map(toSummary),
+    page: clampedPage,
+    perPage,
+    totalRows,
+    totalPages,
+    clamped: clampedPage !== page,
+  };
 }

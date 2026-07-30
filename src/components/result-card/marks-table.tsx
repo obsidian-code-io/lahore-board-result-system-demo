@@ -14,8 +14,33 @@ const COLUMN_WIDTHS = [
 
 const HEADER_ROW_1_HEIGHT = 16.8;
 const HEADER_ROW_2_HEIGHT = 12.8;
-/** 9 subjects x 16.94 + 29.6 of header = the 182.1px block height. */
-const BODY_ROW_HEIGHT = 16.94;
+
+/**
+ * The block is a fixed 182.1px so the sheet stays exact A4; the header eats 29.6 of it,
+ * leaving 152.5 for the body whatever the subject count. Nine subjects reproduce the
+ * reference exactly (152.5 / 9 = 16.94 at 12px type); thirteen compress to 11.7px rows.
+ * Without this the table would run straight through the summary tiles at y=699.6.
+ */
+const BODY_AREA_HEIGHT = 152.5;
+const REFERENCE_ROW_HEIGHT = 16.94;
+const REFERENCE_FONT_SIZE = 12;
+/** Below this, digits stop being legible in print. */
+const MIN_FONT_SIZE = 7.5;
+
+function bodyMetrics(rowCount: number) {
+  if (rowCount === 0) {
+    return { rowHeight: REFERENCE_ROW_HEIGHT, fontSize: REFERENCE_FONT_SIZE };
+  }
+  const rowHeight = BODY_AREA_HEIGHT / rowCount;
+  const fontSize = Math.max(
+    MIN_FONT_SIZE,
+    Math.min(
+      REFERENCE_FONT_SIZE,
+      (rowHeight / REFERENCE_ROW_HEIGHT) * REFERENCE_FONT_SIZE,
+    ),
+  );
+  return { rowHeight, fontSize };
+}
 
 const CELL_BORDER = "1.5px solid var(--rule)";
 
@@ -54,6 +79,10 @@ const SUBJECT_CELL: CSSProperties = {
 };
 
 export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
+  const { rowHeight, fontSize } = bodyMetrics(subjects.length);
+  const bodyCell: CSSProperties = { ...BODY_CELL, fontSize };
+  const subjectCell: CSSProperties = { ...SUBJECT_CELL, fontSize };
+
   return (
     <div
       style={{
@@ -112,18 +141,18 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
         </thead>
         <tbody style={{ background: "#fff" }}>
           {subjects.map((row) => (
-            <tr key={row.sr} style={{ height: BODY_ROW_HEIGHT }}>
-              <td style={BODY_CELL}>{row.sr}</td>
-              <td style={SUBJECT_CELL}>{row.subject}</td>
-              <td style={BODY_CELL}>{row.maxTheory1}</td>
-              <td style={BODY_CELL}>{row.maxTheory2}</td>
-              <td style={BODY_CELL}>{row.maxPractical ?? "-"}</td>
-              <td style={BODY_CELL}>{row.maxTotal}</td>
-              <td style={BODY_CELL}>{row.gotTheory1}</td>
-              <td style={BODY_CELL}>{row.gotTheory2}</td>
-              <td style={BODY_CELL}>{row.gotTotal}</td>
-              <td style={BODY_CELL}>{row.grade}</td>
-              <td style={BODY_CELL}>{row.status}</td>
+            <tr key={row.sr} style={{ height: rowHeight }}>
+              <td style={bodyCell}>{row.sr}</td>
+              <td style={subjectCell}>{row.subject}</td>
+              <td style={bodyCell}>{row.maxTheory1}</td>
+              <td style={bodyCell}>{row.maxTheory2}</td>
+              <td style={bodyCell}>{row.maxPractical ?? "-"}</td>
+              <td style={bodyCell}>{row.maxTotal}</td>
+              <td style={bodyCell}>{row.gotTheory1}</td>
+              <td style={bodyCell}>{row.gotTheory2}</td>
+              <td style={bodyCell}>{row.gotTotal}</td>
+              <td style={bodyCell}>{row.grade}</td>
+              <td style={bodyCell}>{row.status}</td>
             </tr>
           ))}
         </tbody>
