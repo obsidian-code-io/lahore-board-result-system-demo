@@ -1,0 +1,117 @@
+/*
+ * A4 result card. The card is a fixed 794x1123px box — the exact CSS-px size of a
+ * 210x297mm sheet at 96dpi — so the same markup that renders on screen prints 1:1.
+ *
+ * Every colour below was sampled from the reference scan (median of a flat patch),
+ * not eyeballed. See docs/superpowers/specs/2026-07-30-bise-result-card-design.md.
+ */
+
+.result-sheet {
+  /* text */
+  --ink: #123c8f;
+  --ink-deep: #0a2156;
+
+  /* navy fills */
+  --rail-top: #0d2c65;
+  --rail-bottom: #1a3d80;
+  --navy: #0a3c8d;
+  --pill: #163f85;
+
+  /* rules */
+  --rule: #0a2156;
+  --rule-tile: #24458b;
+  --rule-soft: #7fa6d8;
+
+  /* outer frame + footer bands.
+     The two side bands genuinely differ in the scan: the left is a deeper royal blue
+     and ~22px wide, the right a lighter periwinkle and ~17px. Their repeated text is
+     dark navy on the blue, not white. */
+  --frame-left: #0060f0;
+  --frame-right: #4a62fc;
+  --frame-text: #00204a;
+  --contact-bg: #033a8c;
+  --security-bg: #021742;
+
+  /* background polygons, lightest to deepest */
+  --poly-1: #eef3fa;
+  --poly-2: #d8e3f0;
+  --poly-3: #c6d3e5;
+  --poly-4: #94abce;
+
+  /* accents */
+  --gold-hi: #f0c96a;
+  --gold: #d1a347;
+  --gold-lo: #a87418;
+  --sign-green: #2e8b3d;
+
+  --font-doc: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-doc);
+  font-size: 12px;
+  line-height: 1.1;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 35%);
+}
+
+.result-sheet * {
+  box-sizing: border-box;
+}
+
+/* The generated QR arrives as an SVG string; make it fill its slot exactly. */
+.qr-code-slot,
+.qr-code-slot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Screen-only presentation: the sheet floats on a neutral backdrop. */
+.result-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 32px 16px;
+  background: #6b7280;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 794px;
+    height: 1123px;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .result-stage {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .result-sheet {
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Government stationery is defined by its fills — never let the browser drop them. */
+  .result-stage,
+  .result-stage * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
