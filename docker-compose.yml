@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    image: lahore-board:latest
+    ports:
+      - "3000:3000"
+    environment:
+      # Required at runtime — captcha tokens are signed with this secret.
+      # Generate one with: openssl rand -hex 32
+      CAPTCHA_SECRET: ${CAPTCHA_SECRET:?CAPTCHA_SECRET is required (openssl rand -hex 32)}
+    restart: unless-stopped

@@ -20,6 +20,26 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Docker
+
+The app ships with a multi-stage `Dockerfile` (Bun for dependency install, Node for build, minimal standalone runtime image). BuildKit cache mounts keep rebuilds fast — only changed layers are redone, and the Next.js build cache is reused.
+
+Build and run with Docker Compose:
+
+```bash
+export CAPTCHA_SECRET=$(openssl rand -hex 32)
+docker compose up --build
+```
+
+Or with plain Docker:
+
+```bash
+docker build -t lahore-board .
+docker run -p 3000:3000 -e CAPTCHA_SECRET=$(openssl rand -hex 32) lahore-board
+```
+
+`CAPTCHA_SECRET` is required at runtime — captcha tokens are signed with it. The app is served on [http://localhost:3000](http://localhost:3000).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
