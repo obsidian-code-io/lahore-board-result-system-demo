@@ -20,7 +20,6 @@ export type GradeBand = {
 };
 
 export type ResultCard = {
-  id: string;
   rollNo: string;
   name: string;
   bForm: string;
@@ -36,9 +35,7 @@ export type ResultCard = {
   examTitle: string;
   sessionYear: string;
 
-  photoUrl?: string;
-  logoUrl?: string;
-  signatureUrl?: string;
+  logoUrl: string;
 
   barcodeValue: string;
   verifyUrl: string;

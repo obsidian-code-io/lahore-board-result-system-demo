@@ -1,16 +1,6 @@
-type QrCodeProps = {
-  svg: string;
-  size: number;
-  className?: string;
-};
-
-export function QrCode({ svg, size, className }: QrCodeProps) {
-  if (!svg) {
-    return null;
-  }
-
+export function QrCode({ svg, size }: { svg: string; size: number }) {
   return (
-    <div className={className} style={{ width: size, height: size }}>
+    <div style={{ width: size, height: size }}>
       <div className="qr-code-slot" dangerouslySetInnerHTML={{ __html: svg }} />
     </div>
   );

@@ -27,16 +27,9 @@ const OUTER = [96, 92, 88, 84, 80, 76, 72, 68, 64, 60]
 
 const CORE = [ring(18, 0), ring(13, 0)].join("");
 
-export function Guilloche({
-  className,
-  size = 170,
-}: {
-  className?: string;
-  size?: number;
-}) {
+export function Guilloche({ size }: { size: number }) {
   return (
     <svg
-      className={className}
       width={size}
       height={size}
       viewBox="0 0 200 200"

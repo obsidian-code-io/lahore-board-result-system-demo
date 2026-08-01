@@ -37,7 +37,7 @@ export function levelSpec(level: Level) {
   return LEVELS.find((entry) => entry.value === level) ?? LEVELS[0];
 }
 
-export function examTypeSpec(examType: ExamType) {
+function examTypeSpec(examType: ExamType) {
   return EXAM_TYPES.find((entry) => entry.value === examType) ?? EXAM_TYPES[0];
 }
 
@@ -65,7 +65,7 @@ export function toYear(raw: unknown, allowed: string[]): string | null {
   return typeof raw === "string" && allowed.includes(raw) ? raw : null;
 }
 
-export const ROLL_NO_PATTERN = /^\d{4,8}$/;
+const ROLL_NO_PATTERN = /^\d{4,8}$/;
 
 export function toRollNo(raw: unknown): string | null {
   if (typeof raw !== "string") return null;

@@ -23,7 +23,7 @@ export const GRADE_BANDS: GradeBand[] = GRADE_THRESHOLDS.map(
   ({ range, letter }) => ({ range, letter }),
 );
 
-export const PASS_THRESHOLD_PERCENT = 33;
+const PASS_THRESHOLD_PERCENT = 33;
 
 export function gradeForPercentage(percentage: number): string {
   const rounded = Math.round(percentage);

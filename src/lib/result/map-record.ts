@@ -20,7 +20,7 @@ const VERIFY_STEPS = [
   "Download verified Certificate and scan the QR Code.",
 ];
 
-export function splitTheory(
+function splitTheory(
   gotTotal: number,
   maxTheory1: number,
   maxTheory2: number,
@@ -95,7 +95,6 @@ export function mapRecord(raw: RawResultRow): ResultCard {
   const regPrefix = registrationNo.split("-")[0] || rollNo;
 
   return {
-    id: rollNo,
     rollNo,
     name: tidy(raw.Name),
     bForm: "",

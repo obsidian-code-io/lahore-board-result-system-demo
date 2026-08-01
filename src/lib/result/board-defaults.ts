@@ -9,7 +9,6 @@ export const BOARD_DEFAULTS = {
   institute: "Govt. High School, Lahore",
   dateOfIssue: "06 Aug 2016",
   passingCriteria: "33%",
-  passMarkPercent: 33,
   logoUrl: "/logo.png",
   verifyUrlBase: "https://eportal.biselahore.com/verify",
   showQr: true,

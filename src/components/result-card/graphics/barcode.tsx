@@ -59,18 +59,15 @@ export function Barcode({
   value,
   width,
   height,
-  className,
 }: {
   value: string;
   width: number;
   height: number;
-  className?: string;
 }) {
   const { bars, totalModules } = encodeCode128B(value);
 
   return (
     <svg
-      className={className}
       width={width}
       height={height}
       viewBox={`0 0 ${totalModules} 100`}

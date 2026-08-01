@@ -110,10 +110,6 @@ export async function findResult(query: SearchQuery): Promise<SearchOutcome> {
     : { status: "unknown-roll-no" };
 }
 
-export async function sampleRollNumbers(limit: number): Promise<string[]> {
-  return ORDERED.slice(0, limit).map((record) => record.rollNo);
-}
-
 export async function listResults({
   page,
   perPage,
