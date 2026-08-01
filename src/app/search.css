@@ -1,0 +1,73 @@
+@media (min-width: 1024px) and (min-height: 720px) {
+  .search-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .search-shell main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+.search-masthead {
+  --rule-soft: color-mix(in srgb, #7fa6d8 60%, transparent);
+}
+
+.search-gold-rule {
+  background: linear-gradient(
+    to right,
+    transparent,
+    #a87418 8%,
+    #f0c96a 42%,
+    #d1a347 58%,
+    #a87418 92%,
+    transparent
+  );
+}
+
+.search-rail {
+  background: linear-gradient(to bottom, #0d2c65, #1a3d80 55%, #123c8f);
+}
+
+@keyframes search-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.search-rise {
+  animation: search-rise 620ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.search-rise-1 {
+  animation-delay: 60ms;
+}
+
+.search-rise-2 {
+  animation-delay: 170ms;
+}
+
+.search-rise-3 {
+  animation-delay: 280ms;
+}
+
+.search-refresh-glyph {
+  transition: transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-rise {
+    animation: none;
+  }
+
+  .search-refresh-glyph {
+    transition: none;
+  }
+}

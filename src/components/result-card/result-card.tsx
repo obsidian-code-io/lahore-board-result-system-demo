@@ -21,14 +21,6 @@ type ResultCardSheetProps = {
   qrSvg: string | null;
 };
 
-/**
- * The A4 sheet. Owns composition and z-order only — every region positions itself
- * from the measured geometry in
- * docs/superpowers/specs/2026-07-30-bise-result-card-design.md.
- *
- * Order matters: the background sits at the bottom, the frame bands last so they
- * overlay the footer rows at the page edges.
- */
 export function ResultCardSheet({
   result,
   showQr,
@@ -52,7 +44,11 @@ export function ResultCardSheet({
         <Guilloche size={170} />
       </div>
 
-      <LeftRail logoUrl={result.logoUrl} sessionYear={result.sessionYear} />
+      <LeftRail
+        logoUrl={result.logoUrl}
+        sessionYear={result.sessionYear}
+        result={result.result}
+      />
       <CardHeader examTitle={result.examTitle} />
       <CandidateTable result={result} />
       <IdentityPanel result={result} showQr={showQr} qrSvg={qrSvg} />

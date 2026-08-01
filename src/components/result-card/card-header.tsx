@@ -1,15 +1,5 @@
 import type { CSSProperties } from "react";
 
-/**
- * Masthead: board name, LAHORE, the RESULT CARD pill and the exam title.
- *
- * The masthead is centred on the PAGE (x ~400), not on the column to the right of the
- * left rail — measured from the reference, LAHORE spans x 276.5..522.1 and the pill spans
- * x 221..581.5. So the block sits at x 150 w 500, giving a 400px centre, and every run
- * inside it is centred on that axis.
- */
-
-/** Shared treatment for the two board-name lines. */
 const BOARD_LINE: CSSProperties = {
   position: "absolute",
   left: 0,
@@ -23,10 +13,6 @@ const BOARD_LINE: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-/**
- * Solid five-point star, as printed either side of RESULT CARD.
- * Outer radius 50, inner radius 19.1 (the 0.382 ratio) about a 100x100 box.
- */
 function PillStar() {
   return (
     <svg
@@ -73,7 +59,6 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
           whiteSpace: "nowrap",
         }}
       >
-        {/* The negative margin swallows the trailing letter-space so the word centres optically. */}
         <span
           style={{
             display: "inline-block",
@@ -85,7 +70,6 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
         </span>
       </div>
 
-      {/* Rounded rectangle, radius 16 — not a full pill. 500 - 360.5 = 139.5, so left 69.75. */}
       <div
         style={{
           position: "absolute",

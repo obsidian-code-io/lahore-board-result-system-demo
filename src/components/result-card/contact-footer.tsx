@@ -1,20 +1,5 @@
-/*
- * The contact row that sits between the body of the sheet and the security bar. It is a
- * solid blue band with white text and white outline icons - not a white strip - and it runs
- * the full 794px width, so the two edge bands (zIndex 4) overprint its ends.
- *
- * The three items are absolutely positioned from the reference rather than flowed: the
- * globe sits just clear of the left band, and the phone group is centred a touch right of
- * the sheet's centreline in the original, which flowed layout could not reproduce.
- */
-
 import type { ReactNode } from "react";
 
-/*
- * Every glyph is drawn so its ink fills its own box edge to edge, letting the item's `left`
- * be the ink's left edge. Strokes are authored in user units and land on 1.6 device px at
- * the size each glyph is painted, which is the weight the reference icons carry.
- */
 const strokeGlyph = {
   fill: "none",
   stroke: "currentColor",
@@ -23,7 +8,6 @@ const strokeGlyph = {
   style: { display: "block", flexShrink: 0 },
 } as const;
 
-/** Measured 19.2 x 19.0px in the reference; 24 user units painted at 18px, stroke 2.13 -> 1.6px. */
 function GlobeGlyph() {
   return (
     <svg
@@ -44,11 +28,6 @@ function GlobeGlyph() {
   );
 }
 
-/*
- * A solid handset crescent, matching the filled shape in the reference (13 x 14.5px of ink).
- * The viewBox is cropped to the path's own ink box so the 13.5 x 15 painted size is all
- * glyph and no padding.
- */
 function PhoneGlyph() {
   return (
     <svg
@@ -64,10 +43,6 @@ function PhoneGlyph() {
   );
 }
 
-/*
- * An open envelope: a landscape rectangle with a heavy V flap, 21.5 x 15.6px of ink. Both
- * axes scale by ~0.488, so the 3.27-unit stroke is an even 1.6px on the rectangle and the V.
- */
 function MailGlyph() {
   return (
     <svg
@@ -84,11 +59,6 @@ function MailGlyph() {
   );
 }
 
-/**
- * `www.biselahore.com` is printed with the board's own name in a heavier weight. The split
- * is done on the "bise" segment so the emphasis follows the data, not a hard-coded string;
- * a website without that segment simply renders plain.
- */
 function WebsiteLabel({ value }: { value: string }) {
   const marker = "bise";
   const at = value.indexOf(marker);
@@ -106,7 +76,6 @@ function WebsiteLabel({ value }: { value: string }) {
   );
 }
 
-/** One icon + label pair. `left` is the icon's left edge on the band. */
 function ContactItem({
   left,
   gap,

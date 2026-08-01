@@ -1,17 +1,11 @@
 import type { GradeBand } from "./types";
 
 type GradeThreshold = {
-  /** Lowest whole percentage that earns this letter. */
   min: number;
   letter: string;
-  /** The range exactly as printed in the card's grade ladder. */
   range: string;
 };
 
-/**
- * The board's grade ladder. `GRADE_BANDS` is derived from this list so the ladder
- * printed on the card can never disagree with the grade computed for a candidate.
- */
 const GRADE_THRESHOLDS: readonly GradeThreshold[] = [
   { min: 90, letter: "A+", range: "90-100" },
   { min: 87, letter: "A", range: "87-89" },
@@ -31,11 +25,6 @@ export const GRADE_BANDS: GradeBand[] = GRADE_THRESHOLDS.map(
 
 export const PASS_THRESHOLD_PERCENT = 33;
 
-/**
- * The printed bands are whole numbers and are not contiguous — "33-39" is followed by
- * "32&BELOW", leaving 32.1-32.9 unnamed. Rounding to a whole percentage first (boards
- * round) keeps the computed grade consistent with the printed range strings.
- */
 export function gradeForPercentage(percentage: number): string {
   const rounded = Math.round(percentage);
   const band = GRADE_THRESHOLDS.find((t) => rounded >= t.min);

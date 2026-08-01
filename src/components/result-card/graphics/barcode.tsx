@@ -1,23 +1,3 @@
-/**
- * Code 128-B barcode, encoded and drawn from scratch — no runtime dependency.
- *
- * A Code 128 symbol is a run of 11-module characters: START B, one character per
- * payload byte, a modulo-103 checksum character, then the 13-module STOP. Every
- * character is six alternating element widths (bar, space, bar, space, bar, space)
- * in the range 1..4 that sum to 11, with an even number of modules in the bars.
- * Walking those widths left to right and inking every even-indexed element is the
- * entire renderer — the SVG below is a direct transcription of the module stream,
- * so the strip is a genuinely scannable symbol, not a decorative approximation.
- */
-
-/**
- * The 107 Code 128 symbol characters as element widths; array index = symbol value.
- * Values 0..102 are data, 103..105 are START A/B/C, 106 is STOP (7 elements, 13 modules).
- *
- * Verified against the standard: all 107 entries are unique; the 106 non-STOP entries
- * are exactly the structurally valid 11-module even-parity words minus the two the
- * standard reserves ("211133" and "233111", the latter being the STOP prefix).
- */
 const CODE128_PATTERNS = [
   "212222", "222122", "222221", "121223", "121322", "131222", "122213", "122312",
   "132212", "221213", "221312", "231212", "112232", "122132", "122231", "113222",
@@ -39,36 +19,21 @@ const START_B = 104;
 const STOP = 106;
 const CHECKSUM_MODULUS = 103;
 
-/** Code B is the printable-ASCII set: 32..126 maps onto symbol values 0..94. */
 const CODE_B_MIN = 32;
 const CODE_B_MAX = 126;
 
-/**
- * Anything outside Code B is rendered as "?" rather than throwing. A result card must
- * still print if a record carries a stray byte; a visibly wrong digit beats a blank page.
- */
 const SUBSTITUTE = "?".charCodeAt(0) - CODE_B_MIN;
 
-/**
- * The standard's minimum quiet zone is 10 modules on each side. Scanners need it, and
- * at this density it reads as the thin white margin the reference strip has.
- */
 const QUIET_ZONE_MODULES = 10;
 
 type Bar = { x: number; width: number };
 
-/**
- * Pure module maths: payload string -> inked bars measured in modules.
- * `totalModules` is the full symbol width including both quiet zones, and becomes the
- * SVG viewBox width so the caller's `width`/`height` scale it without any px rounding.
- */
 function encodeCode128B(value: string): { bars: Bar[]; totalModules: number } {
   const data = Array.from(value, (character) => {
     const code = character.charCodeAt(0);
     return code >= CODE_B_MIN && code <= CODE_B_MAX ? code - CODE_B_MIN : SUBSTITUTE;
   });
 
-  // Weighted checksum: START B plus each value times its 1-based position.
   const checksum =
     data.reduce((sum, symbol, index) => sum + symbol * (index + 1), START_B) %
     CHECKSUM_MODULUS;
@@ -82,7 +47,6 @@ function encodeCode128B(value: string): { bars: Bar[]; totalModules: number } {
     const pattern = CODE128_PATTERNS[symbol];
     for (let element = 0; element < pattern.length; element += 1) {
       const width = Number(pattern[element]);
-      // Every character starts with a bar, so even elements are ink and odd are paper.
       if (element % 2 === 0) bars.push({ x, width });
       x += width;
     }
@@ -110,8 +74,6 @@ export function Barcode({
       width={width}
       height={height}
       viewBox={`0 0 ${totalModules} 100`}
-      // The reference strip is stretched to fill its box; module widths stay proportional
-      // horizontally and the bar height is whatever the caller asks for.
       preserveAspectRatio="none"
       shapeRendering="crispEdges"
       role="img"

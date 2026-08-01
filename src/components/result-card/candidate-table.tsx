@@ -2,14 +2,6 @@ import type { CSSProperties } from "react";
 
 import type { ResultCard } from "@/lib/result/types";
 
-/**
- * The 11-row candidate particulars table (x 172.9 -> 593.9, y 181.7 -> 496.1).
- *
- * Uniform 28.58px rows on a fixed layout, so the grid stays on the same rhythm whatever
- * the record contains. Labels and values are both regular weight, as printed.
- */
-
-/** Every cell shares one treatment; only the column width differs. */
 const CELL: CSSProperties = {
   border: "1.5px solid var(--rule)",
   padding: "0 8px",

@@ -30,7 +30,6 @@ const BODY_CELL: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-/** Score boundaries to letter grades. "BOUNDRIES" is the board's own spelling. */
 export function GradeScaleTable({ bands }: { bands: GradeBand[] }) {
   return (
     <div

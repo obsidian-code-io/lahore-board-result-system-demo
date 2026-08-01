@@ -11,12 +11,6 @@ import {
   TotalMarksIcon,
 } from "./graphics/tile-icons";
 
-/**
- * The reference tiles are NOT equal width — they were laid out around their content,
- * so "Grade" and "Result" are visibly narrower than "Percentage". These widths and the
- * gaps between them are measured from the scan's tile borders; distributing evenly
- * instead makes the row drift ~19px right by the sixth tile.
- */
 const TILE_WIDTHS = [115.5, 115.5, 92.3, 92.3, 130.2, 120.9];
 const TILE_GAPS = [3.9, 5.4, 5.4, 4.7, 5.4];
 
@@ -57,7 +51,6 @@ const VALUE: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-/** The six stat tiles under the marks table: label, glyph, value. */
 export function SummaryTiles({ result }: { result: ResultCard }) {
   const tiles = [
     { label: "Total Marks", Icon: TotalMarksIcon, value: String(result.totalMarks) },

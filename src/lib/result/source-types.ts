@@ -1,15 +1,9 @@
-/**
- * The raw shape of one `Table1` row as exported by `scripts/export-accdb.mjs`.
- * Column names are copied verbatim from Access, including the misspelled `Percian`
- * and the trailing `1` on the duplicated Islamic Studies column.
- */
 export type RawResultRow = {
   ID: number;
   RollNoReal: number;
   FormNo: number;
   Name: string;
   FatherName: string;
-  /** Normalised to `YYYY-MM-DD` by the export script. */
   DOB: string | null;
   TabName: string | null;
   RefNo: number | null;
@@ -34,7 +28,6 @@ export type RawResultRow = {
   Punjabi: number | null;
 };
 
-/** Every subject column in Table1, in the order they should print on the card. */
 export type SubjectColumn =
   | "English"
   | "Urdu"

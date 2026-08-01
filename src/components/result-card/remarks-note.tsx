@@ -2,7 +2,6 @@ import type { ResultCard } from "@/lib/result/types";
 
 import { numberToWords } from "@/lib/result/number-to-words";
 
-/** The computed remarks sentence plus the notifications placeholder line. */
 export function RemarksNote({ result }: { result: ResultCard }) {
   const verdict = result.result === "PASS" ? "passed" : "failed";
   const words = numberToWords(result.obtainedMarks);

@@ -1,44 +1,27 @@
-/*
- * A4 result card. The card is a fixed 794x1123px box — the exact CSS-px size of a
- * 210x297mm sheet at 96dpi — so the same markup that renders on screen prints 1:1.
- *
- * Every colour below was sampled from the reference scan (median of a flat patch),
- * not eyeballed. See docs/superpowers/specs/2026-07-30-bise-result-card-design.md.
- */
-
 .result-sheet {
-  /* text */
   --ink: #123c8f;
   --ink-deep: #0a2156;
 
-  /* navy fills */
   --rail-top: #0d2c65;
   --rail-bottom: #1a3d80;
   --navy: #0a3c8d;
   --pill: #163f85;
 
-  /* rules */
   --rule: #0a2156;
   --rule-tile: #24458b;
   --rule-soft: #7fa6d8;
 
-  /* outer frame + footer bands.
-     The two side bands genuinely differ in the scan: the left is a deeper royal blue
-     and ~22px wide, the right a lighter periwinkle and ~17px. Their repeated text is
-     dark navy on the blue, not white. */
   --frame-left: #0060f0;
   --frame-right: #4a62fc;
   --frame-text: #00204a;
   --contact-bg: #033a8c;
   --security-bg: #021742;
 
-  /* background polygons, lightest to deepest */
   --poly-1: #eef3fa;
   --poly-2: #d8e3f0;
   --poly-3: #c6d3e5;
   --poly-4: #94abce;
 
-  /* accents */
   --gold-hi: #f0c96a;
   --gold: #d1a347;
   --gold-lo: #a87418;
@@ -62,7 +45,16 @@
   box-sizing: border-box;
 }
 
-/* The generated QR arrives as an SVG string; make it fill its slot exactly. */
+.crest-seal {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 88px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(2 23 66 / 35%);
+}
+
 .qr-code-slot,
 .qr-code-slot svg {
   display: block;
@@ -70,29 +62,96 @@
   height: 100%;
 }
 
-/* Screen-only presentation: the sheet floats on a neutral backdrop. */
 .result-stage {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   min-height: 100vh;
-  padding: 32px 16px;
-  background: #6b7280;
+  padding: 24px 16px 40px;
+  background: radial-gradient(
+    120% 80% at 50% 0%,
+    #123c8f 0%,
+    #0a2156 55%,
+    #021742 100%
+  );
 }
 
-/* Column so the toolbar sits above the sheet and shares its 794px width. */
 .result-stage-inner {
+  --sheet-scale: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 794px;
+  align-items: center;
+  gap: 14px;
+  width: min(794px, 100%);
 }
 
 .result-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  width: 794px;
+  width: 100%;
+}
+
+/*
+ * The sheet is a fixed 794x1123 print artifact, so on a phone it would otherwise force
+ * horizontal scrolling. Scaling keeps the whole card visible; the negative margins pull
+ * the layout box in to match, since a transform alone leaves the original size reserved.
+ * Screen only — print must stay 1:1.
+ */
+.result-sheet {
+  transform: scale(var(--sheet-scale));
+  transform-origin: top left;
+  margin-right: calc((var(--sheet-scale) - 1) * 794px);
+  margin-bottom: calc((var(--sheet-scale) - 1) * 1123px);
+}
+
+@media screen and (max-width: 826px) {
+  .result-stage-inner {
+    --sheet-scale: 0.94;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  .result-stage-inner {
+    --sheet-scale: 0.84;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .result-stage-inner {
+    --sheet-scale: 0.74;
+  }
+}
+
+@media screen and (max-width: 620px) {
+  .result-stage-inner {
+    --sheet-scale: 0.64;
+  }
+}
+
+@media screen and (max-width: 540px) {
+  .result-stage-inner {
+    --sheet-scale: 0.55;
+  }
+}
+
+@media screen and (max-width: 470px) {
+  .result-stage-inner {
+    --sheet-scale: 0.46;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .result-stage-inner {
+    --sheet-scale: 0.41;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .result-stage-inner {
+    --sheet-scale: 0.36;
+  }
 }
 
 @page {
@@ -117,18 +176,10 @@
     background: #fff;
   }
 
-  /*
-   * The toolbar must never print. Belt and braces: a Tailwind utility could otherwise
-   * win on specificity.
-   */
   .result-toolbar {
     display: none !important;
   }
 
-  /*
-   * Drop the flex gap too — a residual 16px after the 1123px sheet spills past the page
-   * boundary and yields a second, blank page.
-   */
   .result-stage-inner {
     display: block;
     gap: 0;
@@ -139,9 +190,10 @@
     box-shadow: none;
     break-inside: avoid;
     page-break-inside: avoid;
+    transform: none;
+    margin: 0;
   }
 
-  /* Government stationery is defined by its fills — never let the browser drop them. */
   .result-stage,
   .result-stage * {
     -webkit-print-color-adjust: exact;

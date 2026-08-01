@@ -1,5 +1,11 @@
 import "server-only";
 
+import { BOARD_DEFAULTS } from "./board-defaults";
+import {
+  composeExamTitle,
+  type ExamType,
+  type Level,
+} from "./exam-session";
 import { mapRecord } from "./map-record";
 import rawRecords from "./results.json";
 import type { RawResultRow } from "./source-types";
@@ -7,7 +13,6 @@ import type { PassFail, ResultCard } from "./types";
 
 export { GRADE_BANDS } from "./grade";
 
-/** One row of the listing table — deliberately narrower than a full ResultCard. */
 export type ResultSummary = {
   rollNo: string;
   name: string;
@@ -22,17 +27,13 @@ export type ResultSummary = {
 
 export type ResultPage = {
   rows: ResultSummary[];
-  /** 1-based and already clamped into range. */
   page: number;
   perPage: number;
   totalRows: number;
-  /** Always at least 1, so an empty set never reads "Page 1 of 0". */
   totalPages: number;
-  /** True when the requested page was out of range and got clamped. */
   clamped: boolean;
 };
 
-// Mapped once per server process. Module init is the natural memo here.
 const ORDERED: ResultCard[] = (rawRecords as RawResultRow[]).map(mapRecord);
 const BY_ROLL_NO = new Map(ORDERED.map((record) => [record.rollNo, record]));
 
@@ -50,11 +51,6 @@ function toSummary(record: ResultCard): ResultSummary {
   };
 }
 
-/**
- * Stands in for a real lookup so any roll number renders a card during development.
- * The roll number and the codes derived from it track whatever was requested;
- * everything else mirrors the first real record.
- */
 function previewRecord(id: string): ResultCard {
   const sample = ORDERED[0];
   return {
@@ -65,14 +61,6 @@ function previewRecord(id: string): ResultCard {
   };
 }
 
-/**
- * The single data seam for the result card. Swap these bodies for a database or API
- * call without touching any component — that is why they stay async despite the
- * synchronous bodies.
- *
- * An unknown roll number must never resolve in production: a card that renders for an
- * ID the board does not hold is a forgery vector. The preview fallback is dev-only.
- */
 export async function getResultById(id: string): Promise<ResultCard | null> {
   const match = BY_ROLL_NO.get(id);
   if (match) return match;
@@ -82,6 +70,55 @@ export async function getResultById(id: string): Promise<ResultCard | null> {
 
 export async function getResultCount(): Promise<number> {
   return ORDERED.length;
+}
+
+export type DeclaredSession = {
+  level: Level;
+  examType: ExamType;
+  year: string;
+  examTitle: string;
+};
+
+export const DECLARED_SESSION: DeclaredSession = {
+  level: BOARD_DEFAULTS.level as Level,
+  examType: BOARD_DEFAULTS.examType as ExamType,
+  year: BOARD_DEFAULTS.sessionYear,
+  examTitle: composeExamTitle({
+    level: BOARD_DEFAULTS.level as Level,
+    examType: BOARD_DEFAULTS.examType as ExamType,
+    year: BOARD_DEFAULTS.sessionYear,
+  }),
+};
+
+export type SearchQuery = {
+  rollNo: string;
+  level: Level;
+  examType: ExamType;
+  year: string;
+};
+
+export type SearchOutcome =
+  | { status: "found"; rollNo: string }
+  | { status: "unknown-roll-no" }
+  | { status: "undeclared-session"; declared: DeclaredSession };
+
+export async function findResult(query: SearchQuery): Promise<SearchOutcome> {
+  const sessionMatches =
+    query.level === DECLARED_SESSION.level &&
+    query.examType === DECLARED_SESSION.examType &&
+    query.year === DECLARED_SESSION.year;
+
+  if (!sessionMatches) {
+    return { status: "undeclared-session", declared: DECLARED_SESSION };
+  }
+
+  return BY_ROLL_NO.has(query.rollNo)
+    ? { status: "found", rollNo: query.rollNo }
+    : { status: "unknown-roll-no" };
+}
+
+export async function sampleRollNumbers(limit: number): Promise<string[]> {
+  return ORDERED.slice(0, limit).map((record) => record.rollNo);
 }
 
 export async function listResults({

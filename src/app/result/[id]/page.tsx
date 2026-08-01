@@ -13,7 +13,6 @@ type ResultPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-/** `?qr=0` hides the block, `?qr=1` forces it; anything else defers to the record. */
 function resolveShowQr(
   raw: string | string[] | undefined,
   fallback: boolean,
@@ -34,7 +33,6 @@ export default async function ResultPage({
 
   const showQr = resolveShowQr(query.qr, result.showQr);
 
-  // Rendered here so the encoder never reaches the client bundle.
   const qrSvg = showQr
     ? await QRCode.toString(result.verifyUrl, {
         type: "svg",

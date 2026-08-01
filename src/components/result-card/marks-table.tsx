@@ -2,12 +2,6 @@ import type { CSSProperties } from "react";
 
 import type { SubjectRow } from "@/lib/result/types";
 
-/**
- * Left-to-right column widths in card px, measured from the reference. Sums to the
- * table's 735.1px width, so `table-layout: fixed` places every rule exactly where the
- * scan has one — the two "Theory-II" columns are visibly wider than their "Theory-I"
- * neighbours, and "Total" under the maximums is the narrowest column on the sheet.
- */
 const COLUMN_WIDTHS = [
   44.6, 175.6, 58.2, 61.6, 58.5, 43.4, 58.2, 61.6, 57.8, 57.8, 57.8,
 ];
@@ -15,16 +9,9 @@ const COLUMN_WIDTHS = [
 const HEADER_ROW_1_HEIGHT = 16.8;
 const HEADER_ROW_2_HEIGHT = 12.8;
 
-/**
- * The block is a fixed 182.1px so the sheet stays exact A4; the header eats 29.6 of it,
- * leaving 152.5 for the body whatever the subject count. Nine subjects reproduce the
- * reference exactly (152.5 / 9 = 16.94 at 12px type); thirteen compress to 11.7px rows.
- * Without this the table would run straight through the summary tiles at y=699.6.
- */
 const BODY_AREA_HEIGHT = 152.5;
 const REFERENCE_ROW_HEIGHT = 16.94;
 const REFERENCE_FONT_SIZE = 12;
-/** Below this, digits stop being legible in print. */
 const MIN_FONT_SIZE = 7.5;
 
 function bodyMetrics(rowCount: number) {
@@ -69,7 +56,6 @@ const BODY_CELL: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-/** Only the subject name is set flush left; every other value is centred in its cell. */
 const SUBJECT_CELL: CSSProperties = {
   ...BODY_CELL,
   textAlign: "left",

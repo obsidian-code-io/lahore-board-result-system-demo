@@ -6,30 +6,9 @@ import { Barcode } from "./graphics/barcode";
 import { PhotoFrame } from "./graphics/photo-frame";
 import { QrCode } from "./graphics/qr-code";
 
-/**
- * Measured identity-column geometry (final A4 px, from the reference scan):
- *
- *   SCAN TO VERIFY pill   x 618.7  y  65.8  w 132    h  23.4  r 4
- *   QR box                x 628.1  y  95.8  w 114    h 100    r 6
- *   Photo                 x 611.4  y 204.7  w 149.6  h 166    r 8
- *   Registration No. box  x 604.8  y 383.8  w 162.1  h  63.7  r 8
- *   Date of Issue box     x 604.8  y 460.6  w 162.1  h  39    r 8
- *
- * The boxes are NOT all the same width, so the column is `align-items: center`
- * and every child carries its own width — centring reproduces each measured x.
- * `justify-content: flex-end` pins the stack to the column's bottom edge (499.6),
- * which is why dropping the QR block collapses the rest UPWARD instead of shifting
- * the photo, the barcode and the date. That is the only difference between the
- * two reference variants.
- *
- * The base `gap` is 7; the reference's real inter-box gutters are wider lower down
- * the column, so each child adds the remainder as `marginTop`. Bottom-up this lands
- * every box on its measured y to the tenth of a pixel.
- */
-const GAP_AFTER_QR_BLOCK = 1.9; // + gap 7  = 8.9 to the photo
-const GAP_ABOVE_BOX = 6.1; // + gap 7  = 13.1 above registration and date
+const GAP_AFTER_QR_BLOCK = 1.9;
+const GAP_ABOVE_BOX = 6.1;
 
-/** Every framed box in this column shares the same white fill and navy hairline. */
 const BOX: CSSProperties = {
   boxSizing: "border-box",
   background: "#fff",
@@ -54,10 +33,6 @@ const DATE_LINE: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-/**
- * Calendar glyph beside "Date of Issue": two hanger stalks, a solid title bar with
- * the rings knocked out in white, and a 3 x 4 grid of day cells.
- */
 function CalendarGlyph() {
   return (
     <svg

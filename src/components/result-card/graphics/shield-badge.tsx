@@ -1,20 +1,3 @@
-/*
- * Gold verification shield in the left rail, under "BISE Lahore 2026".
- *
- * Traced off the reference pixels (scan region x 74..157, y 518..594) and normalised into
- * a 58 x 62 user-space box, so one SVG unit renders as exactly one CSS px at the default
- * size. The silhouette is the familiar security-shield: a peaked top with a scooped sweep
- * down to each raised shoulder, near-straight flanks, then a long taper to a point.
- *
- * Reading the scan outward-in there are four rings: a ~5px gold band, a navy gap, a solid
- * gold face, and a check mark cut back out of that face. Both navy areas are true holes —
- * nothing is painted there, so the rail's own gradient shows through and the badge reads
- * as hollow exactly the way the reference does.
- *
- * All ids are hard-coded — this is a Server Component, there is no useId.
- */
-
-/** One cubic per entry (the first entry is the move-to). Scale-agnostic silhouette. */
 const SHIELD_CONTOUR: readonly (readonly number[])[] = [
   [29, 0.5],
   [24.9, 4.7, 19.9, 8.6, 14.4, 10.4],
@@ -31,7 +14,6 @@ const SHIELD_CONTOUR: readonly (readonly number[])[] = [
   [38.1, 8.6, 33.1, 4.7, 29, 0.5],
 ];
 
-/** Centre the contour scales about — the reference's own concentric centre. */
 const CX = 29;
 const CY = 31.35;
 
@@ -46,16 +28,10 @@ function contour(scale: number): string {
   return `${parts.join(" ")} Z`;
 }
 
-/** Outer band: silhouette with the inner contour punched out by the even-odd rule. */
 const BAND = `${contour(1)} ${contour(0.836)}`;
 
-/** Face: the solid inner shield the check is cut from. */
 const FACE = contour(0.7);
 
-/**
- * Check-mark centreline. Stroked into the mask, so the join miters on its own.
- * Sized to the scan: ~30% of the badge width, sitting just above the face's centre.
- */
 const CHECK = "M 21.7 28.3 L 25.9 37.2 L 36.1 20.8";
 
 export function ShieldBadge({

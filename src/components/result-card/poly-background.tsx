@@ -1,8 +1,3 @@
-/**
- * The pale low-poly backdrop. Two zones, matching the reference scan: a faceted band
- * across the top ~200px behind the header, and a large diagonal sweep across the
- * lower right. The vertical middle of the sheet stays white so content reads cleanly.
- */
 export function PolyBackground() {
   return (
     <div
@@ -16,7 +11,6 @@ export function PolyBackground() {
       }}
     >
       <svg width={794} height={1123} viewBox="0 0 794 1123" aria-hidden="true">
-        {/* ---- top faceted band ---- */}
         <polygon points="0,0 214,0 96,118 0,86" fill="var(--poly-2)" />
         <polygon points="96,118 214,0 268,0 168,150" fill="var(--poly-1)" />
         <polygon points="0,86 96,118 60,196 0,170" fill="var(--poly-1)" />
@@ -32,11 +26,6 @@ export function PolyBackground() {
         <polygon points="470,0 560,0 512,74" fill="var(--poly-1)" />
         <polygon points="322,0 400,0 358,88 232,142" fill="var(--poly-1)" />
 
-        {/*
-          Lower-right diagonal sweep. The leading edge is measured from the scan:
-          it runs from (15, 936) on the left to (794, 803) on the right — a shallow
-          slope of about -0.17, not the steeper fall it first appears to have.
-        */}
         <polygon
           points="794,803 794,861 15,994 15,936"
           fill="var(--poly-2)"
@@ -51,7 +40,6 @@ export function PolyBackground() {
           points="794,884 794,926 15,1059 15,1017"
           fill="var(--poly-1)"
         />
-        {/* faint second diagonal trailing the main sweep */}
         <polygon
           points="794,926 794,968 300,1060 15,1060 15,1059"
           fill="var(--poly-2)"

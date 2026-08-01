@@ -1,14 +1,3 @@
-/**
- * Exports `Table1` from the Access database into JSON the app can read.
- *
- * Run with: bun run export:results
- *
- * The database can only be opened by the 32-bit Microsoft.ACE.OLEDB provider — Office
- * here is 32-bit Click-to-Run, and the 64-bit registration is orphaned (ProgID present,
- * no InprocServer32, no 64-bit DLL). So this shells out to SysWOW64 PowerShell rather
- * than using any Node driver, and no deployed server ever touches the .accdb: the app
- * reads only the committed JSON this produces.
- */
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -24,7 +13,6 @@ const OUT_PATH = path.join(projectRoot, "src", "lib", "result", "results.json");
 const PS32 =
   "C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe";
 
-/** Columns copied verbatim from Table1 — note `Percian` and the trailing `1`. */
 const COLUMNS = [
   "ID",
   "RollNoReal",
@@ -56,8 +44,6 @@ const COLUMNS = [
 
 const TMP_JSON = path.join(projectRoot, "data", ".table1.raw.json");
 
-// PowerShell writes the file itself: piping JSON back over stdout invites CLIXML
-// wrapping and codepage mangling, and these rows contain no secrets worth streaming.
 const psScript = `
 $ErrorActionPreference = "Stop"
 $db = ${JSON.stringify(DB_PATH)}
@@ -106,10 +92,8 @@ if (!stdout.includes("EXPORTED")) {
   throw new Error("Access export failed — see PowerShell output above.");
 }
 
-// Windows PowerShell's -Encoding UTF8 always prepends a BOM, which JSON.parse rejects.
 const rawText = readFileSync(TMP_JSON, "utf8").replace(/^﻿/, "");
 const raw = JSON.parse(rawText);
-// ConvertTo-Json emits a bare object, not an array, when there is exactly one row.
 const rows = Array.isArray(raw) ? raw : [raw];
 
 rmSync(TMP_JSON, { force: true });

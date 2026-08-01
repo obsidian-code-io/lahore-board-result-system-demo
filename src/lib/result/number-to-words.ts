@@ -49,10 +49,6 @@ function below1000(n: number): string {
   return rest ? `${head} and ${below100(rest)}` : head;
 }
 
-/**
- * Renders a whole number in title-cased English words, as printed on the result card.
- * Handles 0 through 999,999 — the full range a marks total can occupy.
- */
 export function numberToWords(value: number): string {
   const n = Math.trunc(Math.abs(value));
   if (n === 0) return "Zero";
@@ -64,7 +60,5 @@ export function numberToWords(value: number): string {
 
   const head = `${below1000(thousands)} Thousand`;
   if (!rest) return head;
-  // Board documents follow British usage: the "and" appears before a sub-hundred remainder,
-  // so 1021 reads "One Thousand and Twenty One".
   return rest < 100 ? `${head} and ${below100(rest)}` : `${head} ${below1000(rest)}`;
 }

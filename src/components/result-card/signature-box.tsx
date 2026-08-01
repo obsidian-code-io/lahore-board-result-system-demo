@@ -10,7 +10,6 @@ const ATTESTATION: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-/** Signature mark over the controller's attestation lines. */
 export function SignatureBox({ signatureUrl }: { signatureUrl?: string }) {
   return (
     <div
@@ -33,7 +32,6 @@ export function SignatureBox({ signatureUrl }: { signatureUrl?: string }) {
     >
       <SignatureMark src={signatureUrl} width={120} height={40} />
 
-      {/* The attestation stamp is green in the reference, not the document blue. */}
       <div
         style={{
           fontSize: 10.5,

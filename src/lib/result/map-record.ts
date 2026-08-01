@@ -8,7 +8,7 @@ import {
 } from "./subject-catalogue";
 import type { PassFail, ResultCard, SubjectRow } from "./types";
 
-const CONTACT = {
+export const CONTACT = {
   website: "www.biselahore.com",
   phone: "042-99200192-97",
   email: "info@biselahore.com",
@@ -20,15 +20,6 @@ const VERIFY_STEPS = [
   "Download verified Certificate and scan the QR Code.",
 ];
 
-/**
- * Splits one obtained total across the two theory papers so the printed papers always
- * sum to the printed total. The trick is to round ONE number and derive the other as
- * the remainder — rounding both is where sums drift by a mark.
- *
- * The split is proportional to the paper maxima, so unequal papers divide sensibly. On
- * an exact half (equal maxima, odd total) `Math.round` rounds up, so the odd mark
- * deterministically lands on Theory-I.
- */
 export function splitTheory(
   gotTotal: number,
   maxTheory1: number,
@@ -47,13 +38,10 @@ export function splitTheory(
   return { gotTheory1, gotTheory2: gotTotal - gotTheory1 };
 }
 
-/** Access exports `yyyy-MM-dd`; the card prints `dd.MM.yyyy`. */
 function formatDateOfBirth(iso: string | null): string {
   if (!iso) return "";
   const [year, month, day] = iso.split("-");
   if (!year || !month || !day) return "";
-  // Deliberately string-only: `new Date("1998-08-01")` parses as UTC midnight and
-  // shifts to the previous day west of Greenwich.
   return `${day}.${month}.${year}`;
 }
 
@@ -85,7 +73,6 @@ function toSubjectRow(
   };
 }
 
-/** Turns one raw Access row into the card model the components already consume. */
 export function mapRecord(raw: RawResultRow): ResultCard {
   const rollNo = String(raw.RollNoReal);
 
@@ -100,8 +87,6 @@ export function mapRecord(raw: RawResultRow): ResultCard {
   const obtainedMarks = subjects.reduce((sum, s) => sum + s.gotTotal, 0);
   const percentage = totalMarks === 0 ? 0 : (obtainedMarks / totalMarks) * 100;
 
-  // A candidate who fails any single subject fails overall — clearing the aggregate is
-  // not sufficient under board rules.
   const everySubjectPassed = subjects.every((s) => s.status === "PASS");
   const result: PassFail =
     everySubjectPassed && isPass(percentage) ? "PASS" : "FAIL";
@@ -113,8 +98,6 @@ export function mapRecord(raw: RawResultRow): ResultCard {
     id: rollNo,
     rollNo,
     name: tidy(raw.Name),
-    // Access holds no national ID numbers; inventing them onto an official-looking
-    // document would be misleading, so these print blank.
     bForm: "",
     fatherName: tidy(raw.FatherName),
     fatherCnic: "",
@@ -126,6 +109,7 @@ export function mapRecord(raw: RawResultRow): ResultCard {
     institute: BOARD_DEFAULTS.institute,
     examTitle: BOARD_DEFAULTS.examTitle,
     sessionYear: BOARD_DEFAULTS.sessionYear,
+    logoUrl: BOARD_DEFAULTS.logoUrl,
 
     barcodeValue: `${regPrefix}-${rollNo}`,
     verifyUrl: `${BOARD_DEFAULTS.verifyUrlBase}/${rollNo}`,
@@ -137,8 +121,6 @@ export function mapRecord(raw: RawResultRow): ResultCard {
     obtainedMarks,
     grade: gradeForPercentage(percentage),
     result,
-    // Stored unrounded: SummaryTiles formats with .toFixed(2), and pre-rounding here
-    // would round twice.
     percentage,
     passingCriteria: BOARD_DEFAULTS.passingCriteria,
 

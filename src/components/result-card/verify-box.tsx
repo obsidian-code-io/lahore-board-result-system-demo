@@ -1,4 +1,3 @@
-/** Navy "HOW TO VERIFY" cap stacked directly on the white box of numbered steps. */
 export function VerifyBox({ steps }: { steps: string[] }) {
   return (
     <div
