@@ -1,0 +1,39 @@
+# dependencies / build outputs (rebuilt inside the image)
+node_modules
+.next
+out
+build
+coverage
+
+# VCS & editor
+.git
+.gitignore
+.vscode
+.idea
+
+# docker files themselves (changing them must not bust the build context)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Access source database (candidate PII) + Windows-only export script
+data
+*.accdb
+*.laccdb
+scripts
+
+# docs / agent config
+README.md
+AGENTS.md
+CLAUDE.md
+
+# misc
+.env*
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.vercel
