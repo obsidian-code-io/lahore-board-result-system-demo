@@ -11,7 +11,7 @@ export const CAPTCHA_TTL_SECONDS = 10 * 60;
 const DEV_SECRET = "bise-lahore-development-captcha-secret";
 
 function secret(): string {
-  const configured = process.env.CAPTCHA_SECRET;
+  const configured = process.env.CAPTCHA_SECRET || "bise-lahore-development-captcha-secret";
   if (configured) return configured;
 
   if (process.env.NODE_ENV === "production") {
