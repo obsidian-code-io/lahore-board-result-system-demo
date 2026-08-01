@@ -31,15 +31,11 @@ const COLUMNS = [
   "Urdu",
   "Islamiyat",
   "Pakistan Studies",
-  "Advance Islamic Studies",
+  "Tarjma Tul Quran",
   "Physics",
   "Chemistry",
   "Math",
   "Biology",
-  "Advance Islamic Studies1",
-  "Home Economics",
-  "Percian",
-  "Punjabi",
 ];
 
 const TMP_JSON = path.join(projectRoot, "data", ".table1.raw.json");

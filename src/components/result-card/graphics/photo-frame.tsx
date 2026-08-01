@@ -125,17 +125,14 @@ export function PhotoFrame({
   alt,
   width,
   height,
-  className,
 }: {
   src?: string;
   alt: string;
   width: number;
   height: number;
-  className?: string;
 }) {
   return (
     <div
-      className={className}
       style={{
         boxSizing: "border-box",
         width,
@@ -157,6 +154,7 @@ export function PhotoFrame({
             width: "100%",
             height: "100%",
             objectFit: "cover",
+            objectPosition: "center top",
           }}
         />
       ) : (

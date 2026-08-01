@@ -78,5 +78,10 @@ export async function searchResult(
     };
   }
 
-  redirect(`/result/${outcome.rollNo}`);
+  const params = new URLSearchParams({
+    level,
+    examType,
+    year,
+  });
+  redirect(`/result/${outcome.rollNo}?${params}`);
 }

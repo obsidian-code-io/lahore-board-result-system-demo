@@ -57,7 +57,7 @@ export function ResultCardSheet({
       <RemarksNote result={result} />
       <GradeScaleTable bands={result.gradeBands} />
       <VerifyBox steps={result.verifySteps} />
-      <SignatureBox signatureUrl={result.signatureUrl} />
+      <SignatureBox />
       <ContactFooter contact={result.contact} />
       <PageFrame />
     </div>

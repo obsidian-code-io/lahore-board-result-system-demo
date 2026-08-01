@@ -1,23 +1,15 @@
 import type { SVGProps } from "react";
 
 type IconProps = {
-  size?: number;
-  className?: string;
+  size: number;
 };
-
-const DEFAULT_SIZE = 27;
 
 const PAPER = "#fff";
 
-function svgProps(
-  size: number | undefined,
-  className: string | undefined,
-): SVGProps<SVGSVGElement> {
-  const px = size ?? DEFAULT_SIZE;
+function svgProps(size: number): SVGProps<SVGSVGElement> {
   return {
-    className,
-    width: px,
-    height: px,
+    width: size,
+    height: size,
     viewBox: "0 0 24 24",
     fill: "none",
     xmlns: "http://www.w3.org/2000/svg",
@@ -27,11 +19,11 @@ function svgProps(
   };
 }
 
-export function TotalMarksIcon({ size, className }: IconProps) {
+export function TotalMarksIcon({ size }: IconProps) {
   const pencil = "M12.6 19.6 L14.95 18.85 L21.29 11.45 L19.31 9.76 L12.98 17.16 Z";
 
   return (
-    <svg {...svgProps(size, className)}>
+    <svg {...svgProps(size)}>
       <rect
         x={3.7}
         y={3.5}
@@ -64,9 +56,9 @@ export function TotalMarksIcon({ size, className }: IconProps) {
   );
 }
 
-export function ObtainedMarksIcon({ size, className }: IconProps) {
+export function ObtainedMarksIcon({ size }: IconProps) {
   return (
-    <svg {...svgProps(size, className)}>
+    <svg {...svgProps(size)}>
       <path
         d="M19.21 10.13 A8.1 8.1 0 1 1 13.7 5.08"
         stroke="currentColor"
@@ -81,7 +73,7 @@ export function ObtainedMarksIcon({ size, className }: IconProps) {
   );
 }
 
-export function GradeIcon({ size, className }: IconProps) {
+export function GradeIcon({ size }: IconProps) {
   const cx = 12;
   const cy = 9.3;
   const outer = 7;
@@ -97,7 +89,7 @@ export function GradeIcon({ size, className }: IconProps) {
   }).join(" L");
 
   return (
-    <svg {...svgProps(size, className)}>
+    <svg {...svgProps(size)}>
       <g fill="currentColor">
         <path d="M8.4 13.8 L6.6 22.3 L8.5 20.4 L10.4 22.8 L11.5 15.2 Z" />
         <path d="M15.6 13.8 L17.4 22.3 L15.5 20.4 L13.6 22.8 L12.5 15.2 Z" />
@@ -109,9 +101,9 @@ export function GradeIcon({ size, className }: IconProps) {
   );
 }
 
-export function ResultIcon({ size, className }: IconProps) {
+export function ResultIcon({ size }: IconProps) {
   return (
-    <svg {...svgProps(size, className)}>
+    <svg {...svgProps(size)}>
       <g fill="currentColor">
         <rect x={2.2} y={15} width={3} height={5.4} rx={0.3} />
         <rect x={6} y={10.6} width={3.2} height={9.8} rx={0.3} />
@@ -137,9 +129,9 @@ export function ResultIcon({ size, className }: IconProps) {
   );
 }
 
-export function PercentageIcon({ size, className }: IconProps) {
+export function PercentageIcon({ size }: IconProps) {
   return (
-    <svg {...svgProps(size, className)}>
+    <svg {...svgProps(size)}>
       <circle cx={12} cy={12} r={9} stroke="currentColor" strokeWidth={1.9} />
       <path
         d="M8.4 16.4 L15.6 7.6"
@@ -153,12 +145,12 @@ export function PercentageIcon({ size, className }: IconProps) {
   );
 }
 
-export function PassingCriteriaIcon({ size, className }: IconProps) {
+export function PassingCriteriaIcon({ size }: IconProps) {
   const head = { cx: 16.4, cy: 13.9, r: 3.05 };
   const bust = "M10.7 22.5 C10.7 18.6, 13.2 17.1, 16.4 17.1 C19.6 17.1, 22.1 18.6, 22.1 22.5 Z";
 
   return (
-    <svg {...svgProps(size, className)}>
+    <svg {...svgProps(size)}>
       <rect
         x={2.4}
         y={3.4}

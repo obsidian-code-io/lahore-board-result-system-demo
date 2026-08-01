@@ -17,15 +17,11 @@ export type RawResultRow = {
   Urdu: number | null;
   Islamiyat: number | null;
   "Pakistan Studies": number | null;
-  "Advance Islamic Studies": number | null;
+  "Tarjma Tul Quran": number | null;
   Physics: number | null;
   Chemistry: number | null;
   Math: number | null;
   Biology: number | null;
-  "Advance Islamic Studies1": number | null;
-  "Home Economics": number | null;
-  Percian: number | null;
-  Punjabi: number | null;
 };
 
 export type SubjectColumn =
@@ -33,12 +29,8 @@ export type SubjectColumn =
   | "Urdu"
   | "Islamiyat"
   | "Pakistan Studies"
-  | "Advance Islamic Studies"
+  | "Tarjma Tul Quran"
   | "Physics"
   | "Chemistry"
   | "Math"
-  | "Biology"
-  | "Advance Islamic Studies1"
-  | "Home Economics"
-  | "Percian"
-  | "Punjabi";
+  | "Biology";

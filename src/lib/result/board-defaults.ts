@@ -10,6 +10,7 @@ export const BOARD_DEFAULTS = {
   dateOfIssue: "06 Aug 2016",
   passingCriteria: "33%",
   logoUrl: "/logo.png",
+  photoUrl: "/user.jpeg",
   verifyUrlBase: "https://eportal.biselahore.com/verify",
   showQr: true,
 } as const;

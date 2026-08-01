@@ -35,17 +35,14 @@ const FACE = contour(0.7);
 const CHECK = "M 21.7 28.3 L 25.9 37.2 L 36.1 20.8";
 
 export function ShieldBadge({
-  width = 58,
-  height = 62,
-  className,
+  width,
+  height,
 }: {
-  width?: number;
-  height?: number;
-  className?: string;
+  width: number;
+  height: number;
 }) {
   return (
     <svg
-      className={className}
       width={width}
       height={height}
       viewBox="0 0 58 62"

@@ -18,18 +18,16 @@ export function Field({
   label,
   hint,
   error,
-  className,
   children,
 }: {
   id: string;
   label: string;
   hint?: string | null;
   error?: string | null;
-  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("flex min-w-0 flex-col gap-2", className)}>
+    <div className="flex min-w-0 flex-col gap-2">
       <label
         htmlFor={id}
         className="text-bise-ink/75 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase"

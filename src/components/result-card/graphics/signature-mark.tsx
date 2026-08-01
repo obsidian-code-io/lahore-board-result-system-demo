@@ -33,19 +33,14 @@ function SignaturePlaceholder() {
 }
 
 export function SignatureMark({
-  src,
   width,
   height,
-  className,
 }: {
-  src?: string;
   width: number;
   height: number;
-  className?: string;
 }) {
   return (
     <div
-      className={className}
       style={{
         boxSizing: "border-box",
         width,
@@ -57,21 +52,7 @@ export function SignatureMark({
         overflow: "hidden",
       }}
     >
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt=""
-          style={{
-            display: "block",
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-          }}
-        />
-      ) : (
-        <SignaturePlaceholder />
-      )}
+      <SignaturePlaceholder />
     </div>
   );
 }

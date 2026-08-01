@@ -82,7 +82,7 @@ export function LeftRail({
   sessionYear,
   result,
 }: {
-  logoUrl?: string;
+  logoUrl: string;
   sessionYear: string;
   result: PassFail;
 }) {
@@ -101,13 +101,9 @@ export function LeftRail({
       }}
     >
       <RailArt cardY={22} height={90}>
-        {logoUrl ? (
-          <span className="crest-seal">
-            <BiseLogo src={logoUrl} width={76} height={74} />
-          </span>
-        ) : (
-          <BiseLogo width={92} height={90} />
-        )}
+        <span className="crest-seal">
+          <BiseLogo src={logoUrl} width={76} height={74} />
+        </span>
       </RailArt>
 
       <RailCaption

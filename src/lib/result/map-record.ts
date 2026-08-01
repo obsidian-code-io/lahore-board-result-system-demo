@@ -51,12 +51,21 @@ function tidy(value: string | null | undefined): string {
 
 function toSubjectRow(
   spec: SubjectSpec,
-  got: number,
+  scoredPercent: number,
   sr: number,
 ): SubjectRow {
   const maxTotal = maxTotalFor(spec);
-  const { gotTheory1, gotTheory2 } = splitTheory(got, spec.theory1, spec.theory2);
-  const percentage = (got / maxTotal) * 100;
+  const percentage = Math.min(Math.max(scoredPercent, 0), 100);
+
+  const gotTotal = Math.round((percentage * maxTotal) / 100);
+  const gotPractical = spec.practical
+    ? Math.round((percentage * spec.practical) / 100)
+    : 0;
+  const { gotTheory1, gotTheory2 } = splitTheory(
+    gotTotal - gotPractical,
+    spec.theory1,
+    spec.theory2,
+  );
 
   return {
     sr,
@@ -67,7 +76,7 @@ function toSubjectRow(
     maxTotal,
     gotTheory1,
     gotTheory2,
-    gotTotal: got,
+    gotTotal,
     grade: gradeForPercentage(percentage),
     status: isPass(percentage) ? "PASS" : "FAIL",
   };
@@ -78,9 +87,9 @@ export function mapRecord(raw: RawResultRow): ResultCard {
 
   const subjects: SubjectRow[] = [];
   for (const spec of SUBJECT_CATALOGUE) {
-    const got = raw[spec.column];
-    if (got === null || got === undefined) continue;
-    subjects.push(toSubjectRow(spec, got, subjects.length + 1));
+    const scoredPercent = raw[spec.column];
+    if (scoredPercent === null || scoredPercent === undefined) continue;
+    subjects.push(toSubjectRow(spec, scoredPercent, subjects.length + 1));
   }
 
   const totalMarks = subjects.reduce((sum, s) => sum + s.maxTotal, 0);
@@ -109,6 +118,7 @@ export function mapRecord(raw: RawResultRow): ResultCard {
     examTitle: BOARD_DEFAULTS.examTitle,
     sessionYear: BOARD_DEFAULTS.sessionYear,
     logoUrl: BOARD_DEFAULTS.logoUrl,
+    photoUrl: BOARD_DEFAULTS.photoUrl,
 
     barcodeValue: `${regPrefix}-${rollNo}`,
     verifyUrl: `${BOARD_DEFAULTS.verifyUrlBase}/${rollNo}`,

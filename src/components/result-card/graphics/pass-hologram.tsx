@@ -1,3 +1,5 @@
+import type { PassFail } from "@/lib/result/types";
+
 const VIEW = 120;
 const CX = 60;
 const CY = 60;
@@ -93,7 +95,7 @@ const WORD_BASELINE = 79.8;
  */
 const WORD_CENTRE = { PASS: 53.5, FAIL: 40.8 } as const;
 
-const wordTransform = (result: "PASS" | "FAIL") =>
+const wordTransform = (result: PassFail) =>
   `translate(${CX} ${WORD_BASELINE}) rotate(-3.8) translate(${-WORD_CENTRE[result]} 0) ` +
   `scale(${WORD_SCALE}) skewX(-6)`;
 
@@ -106,24 +108,21 @@ const EXTRUDE_STEPS = [3, 2.4, 1.8, 1.2, 0.6].map((t) => ({
 }));
 
 export function PassHologram({
-  size = 107,
-  className,
-  result = "PASS",
+  size,
+  result,
 }: {
-  size?: number;
-  className?: string;
-  result?: "PASS" | "FAIL";
+  size: number;
+  result: PassFail;
 }) {
-  const strokes = result === "PASS" ? PASS_STROKES : FAIL_STROKES;
-  const WORD_TRANSFORM = wordTransform(result);
   const pass = result === "PASS";
+  const STROKES = pass ? PASS_STROKES : FAIL_STROKES;
+  const WORD_TRANSFORM = wordTransform(result);
   const faceFill = pass ? "url(#bise-holo-gold)" : "url(#bise-holo-steel)";
   const SHADOW_INK = pass ? "#4A3818" : "#2A3145";
   const EXTRUDE_INK = pass ? "#95784A" : "#6E778D";
 
   return (
     <svg
-      className={className}
       width={size}
       height={size}
       viewBox={`0 0 ${VIEW} ${VIEW}`}
@@ -330,7 +329,7 @@ export function PassHologram({
           <g transform="translate(-3.3 3.5)">
             <g transform={WORD_TRANSFORM}>
               <g stroke={SHADOW_INK} strokeWidth={OUTLINE_WEIGHT}>
-                {strokes.map((d) => (
+                {STROKES.map((d) => (
                   <path key={`back-${d}`} d={d} />
                 ))}
               </g>
@@ -340,7 +339,7 @@ export function PassHologram({
             <g key={s.key} transform={s.transform}>
               <g transform={WORD_TRANSFORM}>
                 <g stroke={EXTRUDE_INK} strokeWidth={FACE_WEIGHT}>
-                  {strokes.map((d) => (
+                  {STROKES.map((d) => (
                     <path key={`${s.key}-${d}`} d={d} />
                   ))}
                 </g>
@@ -350,12 +349,12 @@ export function PassHologram({
 
           <g transform={WORD_TRANSFORM}>
             <g stroke={SHADOW_INK} strokeWidth={OUTLINE_WEIGHT}>
-              {strokes.map((d) => (
+              {STROKES.map((d) => (
                 <path key={`edge-${d}`} d={d} />
               ))}
             </g>
             <g stroke={faceFill} strokeWidth={FACE_WEIGHT}>
-              {strokes.map((d) => (
+              {STROKES.map((d) => (
                 <path key={`face-${d}`} d={d} />
               ))}
             </g>

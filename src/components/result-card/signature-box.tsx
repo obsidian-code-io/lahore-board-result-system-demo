@@ -10,7 +10,7 @@ const ATTESTATION: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-export function SignatureBox({ signatureUrl }: { signatureUrl?: string }) {
+export function SignatureBox() {
   return (
     <div
       style={{
@@ -30,7 +30,7 @@ export function SignatureBox({ signatureUrl }: { signatureUrl?: string }) {
         padding: "4px 6px",
       }}
     >
-      <SignatureMark src={signatureUrl} width={120} height={40} />
+      <SignatureMark width={120} height={40} />
 
       <div
         style={{

@@ -36,6 +36,7 @@ export type ResultCard = {
   sessionYear: string;
 
   logoUrl: string;
+  photoUrl: string;
 
   barcodeValue: string;
   verifyUrl: string;

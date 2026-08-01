@@ -17,15 +17,11 @@
     "Urdu": 69,
     "Islamiyat": 49,
     "Pakistan Studies": 48,
-    "Advance Islamic Studies": 65,
+    "Tarjma Tul Quran": 65,
     "Physics": 66,
     "Chemistry": 51,
     "Math": 42,
-    "Biology": 53,
-    "Advance Islamic Studies1": 63,
-    "Home Economics": 47,
-    "Percian": 48,
-    "Punjabi": 71
+    "Biology": 53
   },
   {
     "ID": 2,
@@ -45,15 +41,11 @@
     "Urdu": 70,
     "Islamiyat": 50,
     "Pakistan Studies": 49,
-    "Advance Islamic Studies": 66,
+    "Tarjma Tul Quran": 66,
     "Physics": 67,
     "Chemistry": 52,
     "Math": 43,
-    "Biology": 54,
-    "Advance Islamic Studies1": 64,
-    "Home Economics": 48,
-    "Percian": 49,
-    "Punjabi": 72
+    "Biology": 54
   },
   {
     "ID": 3,
@@ -73,15 +65,11 @@
     "Urdu": 71,
     "Islamiyat": 47,
     "Pakistan Studies": 50,
-    "Advance Islamic Studies": 67,
+    "Tarjma Tul Quran": 67,
     "Physics": 68,
     "Chemistry": 53,
     "Math": 44,
-    "Biology": 55,
-    "Advance Islamic Studies1": 65,
-    "Home Economics": 49,
-    "Percian": 50,
-    "Punjabi": 73
+    "Biology": 55
   },
   {
     "ID": 4,
@@ -101,14 +89,10 @@
     "Urdu": 72,
     "Islamiyat": 48,
     "Pakistan Studies": 47,
-    "Advance Islamic Studies": 68,
+    "Tarjma Tul Quran": 68,
     "Physics": 69,
     "Chemistry": 54,
     "Math": 45,
-    "Biology": 56,
-    "Advance Islamic Studies1": 66,
-    "Home Economics": 50,
-    "Percian": 51,
-    "Punjabi": 74
+    "Biology": 56
   }
 ]

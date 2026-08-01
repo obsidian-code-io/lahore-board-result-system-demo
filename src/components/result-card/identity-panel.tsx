@@ -141,7 +141,12 @@ export function IdentityPanel({
       ) : null}
 
       <div style={{ marginTop: GAP_AFTER_QR_BLOCK, flexShrink: 0, display: "flex" }}>
-        <PhotoFrame src={result.photoUrl} alt={result.name} width={149.6} height={166} />
+        <PhotoFrame
+          src={result.photoUrl}
+          alt={result.name}
+          width={149.6}
+          height={166}
+        />
       </div>
 
       <div
