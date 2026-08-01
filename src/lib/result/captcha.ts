@@ -1,6 +1,11 @@
 import "server-only";
 
-import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
+import {
+  createHmac,
+  randomBytes,
+  randomInt,
+  timingSafeEqual,
+} from "node:crypto";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const LENGTH = 5;
@@ -8,18 +13,21 @@ const LENGTH = 5;
 export const CAPTCHA_COOKIE = "bise_captcha";
 export const CAPTCHA_TTL_SECONDS = 10 * 60;
 
-const DEV_SECRET = "bise-lahore-development-captcha-secret";
+let generatedSecret: string | null = null;
 
 function secret(): string {
-  const configured = process.env.CAPTCHA_SECRET || "bise-lahore-development-captcha-secret";
+  const configured = process.env.CAPTCHA_SECRET;
   if (configured) return configured;
 
-  if (process.env.NODE_ENV === "production") {
-    throw new Error(
-      "CAPTCHA_SECRET is not set. Set it in the environment — without it the captcha token can be forged.",
+  if (!generatedSecret) {
+    generatedSecret = randomBytes(32).toString("hex");
+    console.warn(
+      "CAPTCHA_SECRET is not set — generated a random key for this process. " +
+        "Codes stay unforgeable, but a restart or a second instance invalidates " +
+        "any code already issued. Set CAPTCHA_SECRET to keep them valid.",
     );
   }
-  return DEV_SECRET;
+  return generatedSecret;
 }
 
 function sign(code: string, expiresAt: number): string {
