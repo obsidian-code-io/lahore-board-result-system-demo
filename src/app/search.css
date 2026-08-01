@@ -15,18 +15,6 @@
   --rule-soft: color-mix(in srgb, #7fa6d8 60%, transparent);
 }
 
-.search-gold-rule {
-  background: linear-gradient(
-    to right,
-    transparent,
-    #a87418 8%,
-    #f0c96a 42%,
-    #d1a347 58%,
-    #a87418 92%,
-    transparent
-  );
-}
-
 .search-rail {
   background: linear-gradient(to bottom, #0d2c65, #1a3d80 55%, #123c8f);
 }

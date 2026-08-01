@@ -11,8 +11,6 @@ import rawRecords from "./results.json";
 import type { RawResultRow } from "./source-types";
 import type { PassFail, ResultCard } from "./types";
 
-export { GRADE_BANDS } from "./grade";
-
 export type ResultSummary = {
   rollNo: string;
   name: string;
@@ -55,7 +53,6 @@ function previewRecord(id: string): ResultCard {
   const sample = ORDERED[0];
   return {
     ...sample,
-    id,
     rollNo: id,
     verifyUrl: `${sample.verifyUrl.replace(/\/[^/]*$/, "")}/${id}`,
   };
@@ -66,10 +63,6 @@ export async function getResultById(id: string): Promise<ResultCard | null> {
   if (match) return match;
 
   return process.env.NODE_ENV === "production" ? null : previewRecord(id);
-}
-
-export async function getResultCount(): Promise<number> {
-  return ORDERED.length;
 }
 
 export type DeclaredSession = {
