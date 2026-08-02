@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronDown, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -71,25 +71,4 @@ export function TextField({
   ...props
 }: React.ComponentProps<"input">) {
   return <input className={cn(CONTROL, className)} {...props} />;
-}
-
-export function SelectField({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"select">) {
-  return (
-    <div className="relative">
-      <select
-        className={cn(CONTROL, "cursor-pointer appearance-none pr-10", className)}
-        {...props}
-      >
-        {children}
-      </select>
-      <ChevronDown
-        className="text-bise-ink/60 pointer-events-none absolute inset-y-0 right-3.5 my-auto size-4"
-        aria-hidden="true"
-      />
-    </div>
-  );
 }

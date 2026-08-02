@@ -5,14 +5,7 @@ import { redirect } from "next/navigation";
 
 import { CAPTCHA_COOKIE, consumeCaptcha } from "./captcha";
 import { DECLARED_SESSION, findResult } from "./data";
-import {
-  composeExamTitle,
-  examYears,
-  toExamType,
-  toLevel,
-  toRollNo,
-  toYear,
-} from "./exam-session";
+import { toLevel, toRollNo } from "./exam-session";
 import type { SearchFieldName, SearchState } from "./search-state";
 
 export async function searchResult(
@@ -26,17 +19,13 @@ export async function searchResult(
   jar.delete(CAPTCHA_COOKIE);
 
   const level = toLevel(formData.get("level"));
-  const examType = toExamType(formData.get("examType"));
-  const year = toYear(formData.get("year"), examYears(DECLARED_SESSION.year));
   const rollNoRaw = formData.get("rollNo");
   const rollNo = toRollNo(rollNoRaw);
   const captcha = formData.get("captcha");
 
   const fieldErrors: Partial<Record<SearchFieldName, string>> = {};
 
-  if (!level) fieldErrors.level = "Choose Matric or Intermediate.";
-  if (!examType) fieldErrors.examType = "Choose an examination.";
-  if (!year) fieldErrors.year = "Choose a session year.";
+  if (!level) fieldErrors.level = "Choose a level.";
 
   if (!rollNo) {
     const typedSomething =
@@ -52,21 +41,11 @@ export async function searchResult(
     fieldErrors.captcha = "That code did not match. Try the new one above.";
   }
 
-  if (!level || !examType || !year || !rollNo || Object.keys(fieldErrors).length) {
+  if (!level || !rollNo || Object.keys(fieldErrors).length) {
     return { attempt, fieldErrors, message: null };
   }
 
-  const outcome = await findResult({ rollNo, level, examType, year });
-
-  if (outcome.status === "undeclared-session") {
-    return {
-      attempt,
-      fieldErrors: {},
-      message:
-        `${composeExamTitle({ level, examType, year })} has not been declared. ` +
-        `The published session is ${outcome.declared.examTitle}.`,
-    };
-  }
+  const outcome = await findResult(rollNo);
 
   if (outcome.status === "unknown-roll-no") {
     return {
@@ -78,10 +57,5 @@ export async function searchResult(
     };
   }
 
-  const params = new URLSearchParams({
-    level,
-    examType,
-    year,
-  });
-  redirect(`/result/${outcome.rollNo}?${params}`);
+  redirect(`/result/${outcome.rollNo}`);
 }

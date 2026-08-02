@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Result Search — BISE Lahore",
   description:
-    "Check a Matric or Intermediate result from the Board of Intermediate and Secondary Education, Lahore.",
+    "Check a Matric result from the Board of Intermediate and Secondary Education, Lahore.",
 };
 
 export default function RootLayout({
