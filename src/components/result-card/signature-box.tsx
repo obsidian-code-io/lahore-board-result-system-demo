@@ -15,10 +15,10 @@ export function SignatureBox() {
     <div
       style={{
         position: "absolute",
-        left: 211.9,
-        top: 944.7,
-        width: 224.8,
-        height: 108.2,
+        left: 208,
+        top: 927,
+        width: 227,
+        height: 130,
         zIndex: 2,
         background: "#fff",
         border: "1.5px solid var(--rule-tile)",
@@ -30,7 +30,7 @@ export function SignatureBox() {
         padding: "4px 6px",
       }}
     >
-      <SignatureMark width={120} height={40} />
+      <SignatureMark width={140} height={52} />
 
       <div
         style={{

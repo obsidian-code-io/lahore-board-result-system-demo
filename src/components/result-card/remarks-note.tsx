@@ -18,8 +18,8 @@ export function RemarksNote({ result }: { result: ResultCard }) {
       style={{
         position: "absolute",
         left: 31.8,
-        top: 806,
-        width: 558,
+        top: 797,
+        width: 565,
         zIndex: 2,
         color: "var(--ink-deep)",
         fontWeight: 700,

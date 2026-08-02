@@ -25,15 +25,21 @@ const OUTER = [96, 92, 88, 84, 80, 76, 72, 68, 64, 60]
   .map((r) => ring(r, 0))
   .join("");
 
+const MIDDLE = [54, 48, 42, 36, 30]
+  .map((r) => ring(r, STEP_ANGLE / 2))
+  .join("");
+
 const CORE = [ring(18, 0), ring(13, 0)].join("");
 
 export function Guilloche({
   size,
   outerStroke = "var(--rule-soft)",
+  middleStroke,
   coreStroke = "var(--rule-soft)",
 }: {
   size: number;
   outerStroke?: string;
+  middleStroke?: string;
   coreStroke?: string;
 }) {
   return (
@@ -47,6 +53,9 @@ export function Guilloche({
       fill="none"
     >
       <path d={OUTER} stroke={outerStroke} strokeWidth={0.45} opacity={0.85} />
+      {middleStroke ? (
+        <path d={MIDDLE} stroke={middleStroke} strokeWidth={0.4} opacity={0.8} />
+      ) : null}
       <path d={CORE} stroke={coreStroke} strokeWidth={0.4} opacity={0.8} />
     </svg>
   );

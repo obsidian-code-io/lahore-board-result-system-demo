@@ -3,13 +3,13 @@ import type { CSSProperties } from "react";
 import type { SubjectRow } from "@/lib/result/types";
 
 const COLUMN_WIDTHS = [
-  44.6, 150.2, 55, 61.6, 52, 43.4, 55, 61.6, 52, 44, 57.8, 57.9,
+  42.6, 159, 54.2, 58.1, 48.9, 44.2, 58.1, 54.3, 50.4, 43, 62, 60.3,
 ];
 
-const HEADER_ROW_1_HEIGHT = 16.8;
-const HEADER_ROW_2_HEIGHT = 12.8;
+const HEADER_ROW_1_HEIGHT = 19.5;
+const HEADER_ROW_2_HEIGHT = 15;
 
-const BODY_AREA_HEIGHT = 152.5;
+const BODY_AREA_HEIGHT = 129;
 const REFERENCE_ROW_HEIGHT = 16.94;
 const REFERENCE_FONT_SIZE = 12;
 const MIN_FONT_SIZE = 7.5;
@@ -36,12 +36,17 @@ const HEAD_CELL: CSSProperties = {
   background: "var(--navy)",
   color: "#fff",
   padding: 0,
-  fontSize: 10,
+  fontSize: 11,
   fontWeight: 700,
   lineHeight: 1.05,
   textAlign: "center",
   verticalAlign: "middle",
   whiteSpace: "nowrap",
+};
+
+const SUB_HEAD_CELL: CSSProperties = {
+  ...HEAD_CELL,
+  fontSize: 9,
 };
 
 const BODY_CELL: CSSProperties = {
@@ -76,7 +81,7 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
         left: 31.8,
         top: 512.1,
         width: 735.1,
-        height: 182.1,
+        height: 163.5,
         zIndex: 2,
       }}
     >
@@ -94,7 +99,7 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
         </colgroup>
         <thead>
           <tr style={{ height: HEADER_ROW_1_HEIGHT }}>
-            <th rowSpan={2} style={HEAD_CELL}>
+            <th rowSpan={2} style={SUB_HEAD_CELL}>
               SR.
               <br />
               NO.
@@ -116,14 +121,14 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
             </th>
           </tr>
           <tr style={{ height: HEADER_ROW_2_HEIGHT }}>
-            <th style={HEAD_CELL}>Theory-I</th>
-            <th style={HEAD_CELL}>Theory-II</th>
-            <th style={HEAD_CELL}>Practical</th>
-            <th style={HEAD_CELL}>Total</th>
-            <th style={HEAD_CELL}>Theory-I</th>
-            <th style={HEAD_CELL}>Theory-II</th>
-            <th style={HEAD_CELL}>Practical</th>
-            <th style={HEAD_CELL}>Total</th>
+            <th style={SUB_HEAD_CELL}>Theory-I</th>
+            <th style={SUB_HEAD_CELL}>Theory-II</th>
+            <th style={SUB_HEAD_CELL}>Practical</th>
+            <th style={SUB_HEAD_CELL}>Total</th>
+            <th style={SUB_HEAD_CELL}>Theory-I</th>
+            <th style={SUB_HEAD_CELL}>Theory-II</th>
+            <th style={SUB_HEAD_CELL}>Practical</th>
+            <th style={SUB_HEAD_CELL}>Total</th>
           </tr>
         </thead>
         <tbody style={{ background: "#fff" }}>

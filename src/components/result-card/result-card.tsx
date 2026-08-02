@@ -33,8 +33,8 @@ export function ResultCardSheet({
       <div
         style={{
           position: "absolute",
-          left: 417,
-          top: 846,
+          left: 423,
+          top: 854,
           width: 208,
           height: 208,
           zIndex: 1,
@@ -44,6 +44,7 @@ export function ResultCardSheet({
         <Guilloche
           size={208}
           outerStroke="var(--rosette-outer)"
+          middleStroke="var(--rosette-middle)"
           coreStroke="var(--rosette-core)"
         />
       </div>

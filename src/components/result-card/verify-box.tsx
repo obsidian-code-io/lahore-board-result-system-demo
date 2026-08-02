@@ -3,21 +3,21 @@ export function VerifyBox({ steps }: { steps: string[] }) {
     <div
       style={{
         position: "absolute",
-        left: 36.2,
-        top: 944.7,
-        width: 169.5,
-        height: 108.2,
+        left: 31.8,
+        top: 972.6,
+        width: 172,
+        height: 84.5,
         zIndex: 2,
       }}
     >
       <div
         style={{
-          width: 169.5,
-          height: 19.5,
+          width: 172,
+          height: 22,
           background: "var(--navy)",
           borderRadius: 3,
           color: "#fff",
-          fontSize: 11.5,
+          fontSize: 12,
           fontWeight: 800,
           display: "flex",
           alignItems: "center",
@@ -31,16 +31,16 @@ export function VerifyBox({ steps }: { steps: string[] }) {
 
       <div
         style={{
-          width: 169.5,
-          height: 88.7,
+          width: 172,
+          height: 62.5,
           background: "#fff",
           border: "1.5px solid var(--rule-tile)",
           borderRadius: 3,
-          padding: "4px 6px",
-          fontSize: 10,
+          padding: "2px 6px",
+          fontSize: 9.5,
           fontWeight: 400,
           color: "var(--ink)",
-          lineHeight: 1.5,
+          lineHeight: 1.22,
         }}
       >
         {steps.map((step, index) => (
