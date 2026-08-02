@@ -36,9 +36,9 @@ export function CandidateTable({ result }: { result: ResultCard }) {
     <div
       style={{
         position: "absolute",
-        left: 172.9,
+        left: 31.8,
         top: 181.7,
-        width: 421,
+        width: 535,
         height: 314.4,
         zIndex: 2,
       }}
@@ -52,8 +52,8 @@ export function CandidateTable({ result }: { result: ResultCard }) {
         }}
       >
         <colgroup>
-          <col style={{ width: 145.4 }} />
-          <col style={{ width: 275.6 }} />
+          <col style={{ width: 159 }} />
+          <col style={{ width: 376 }} />
         </colgroup>
         <tbody>
           {rows.map((row) => (

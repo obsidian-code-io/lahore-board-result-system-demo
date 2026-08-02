@@ -18,7 +18,7 @@ const BOX: CSSProperties = {
 
 const LABEL_LINE: CSSProperties = {
   color: "var(--ink-deep)",
-  fontSize: 11.5,
+  fontSize: 13,
   fontWeight: 800,
   lineHeight: 1.2,
   textAlign: "center",
@@ -27,7 +27,7 @@ const LABEL_LINE: CSSProperties = {
 
 const DATE_LINE: CSSProperties = {
   color: "var(--ink-deep)",
-  fontSize: 11.5,
+  fontSize: 12.5,
   fontWeight: 800,
   lineHeight: 1.25,
   whiteSpace: "nowrap",
@@ -85,7 +85,7 @@ export function IdentityPanel({
         left: 604.8,
         top: 60,
         width: 162.1,
-        height: 439.6,
+        height: 443.4,
         zIndex: 2,
         display: "flex",
         flexDirection: "column",
@@ -166,7 +166,7 @@ export function IdentityPanel({
         <div style={LABEL_LINE}>Registration No.</div>
         <div style={LABEL_LINE}>{result.barcodeValue}</div>
         <div style={{ marginTop: 2, display: "flex", flexShrink: 0 }}>
-          <Barcode value={result.barcodeValue} width={150} height={19} />
+          <Barcode value={result.barcodeValue} width={150} height={21} />
         </div>
       </div>
 
@@ -174,7 +174,7 @@ export function IdentityPanel({
         style={{
           ...BOX,
           width: 162.1,
-          height: 39,
+          height: 41,
           marginTop: GAP_ABOVE_BOX,
           borderRadius: 8,
           padding: "0 7px",

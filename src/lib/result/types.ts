@@ -9,6 +9,7 @@ export type SubjectRow = {
   maxTotal: number;
   gotTheory1: number;
   gotTheory2: number;
+  gotPractical: number | null;
   gotTotal: number;
   grade: string;
   status: PassFail;

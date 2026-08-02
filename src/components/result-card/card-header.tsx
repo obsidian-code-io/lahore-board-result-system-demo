@@ -5,7 +5,7 @@ const BOARD_LINE: CSSProperties = {
   left: 0,
   width: "100%",
   textAlign: "center",
-  fontSize: 22,
+  fontSize: 23,
   fontWeight: 900,
   color: "var(--ink-deep)",
   letterSpacing: "0.01em",
@@ -35,9 +35,9 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
     <div
       style={{
         position: "absolute",
-        left: 150,
+        left: 23.3,
         top: 0,
-        width: 500,
+        width: 753.6,
         height: 182,
         zIndex: 2,
       }}
@@ -52,7 +52,7 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
           top: 70.7,
           width: "100%",
           textAlign: "center",
-          fontSize: 42,
+          fontSize: 44,
           fontWeight: 900,
           color: "var(--ink-deep)",
           lineHeight: 1.02,
@@ -73,7 +73,7 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
       <div
         style={{
           position: "absolute",
-          left: 69.75,
+          left: 196.55,
           top: 120,
           width: 360.5,
           height: 36,

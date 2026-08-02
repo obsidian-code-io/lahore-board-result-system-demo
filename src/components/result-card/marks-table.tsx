@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import type { SubjectRow } from "@/lib/result/types";
 
 const COLUMN_WIDTHS = [
-  44.6, 175.6, 58.2, 61.6, 58.5, 43.4, 58.2, 61.6, 57.8, 57.8, 57.8,
+  44.6, 150.2, 55, 61.6, 52, 43.4, 55, 61.6, 52, 44, 57.8, 57.9,
 ];
 
 const HEADER_ROW_1_HEIGHT = 16.8;
@@ -105,7 +105,7 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
             <th colSpan={4} style={HEAD_CELL}>
               Subject
             </th>
-            <th colSpan={3} style={HEAD_CELL}>
+            <th colSpan={4} style={HEAD_CELL}>
               Obtained Marks
             </th>
             <th rowSpan={2} style={HEAD_CELL}>
@@ -122,6 +122,7 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
             <th style={HEAD_CELL}>Total</th>
             <th style={HEAD_CELL}>Theory-I</th>
             <th style={HEAD_CELL}>Theory-II</th>
+            <th style={HEAD_CELL}>Practical</th>
             <th style={HEAD_CELL}>Total</th>
           </tr>
         </thead>
@@ -136,6 +137,7 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
               <td style={bodyCell}>{row.maxTotal}</td>
               <td style={bodyCell}>{row.gotTheory1}</td>
               <td style={bodyCell}>{row.gotTheory2}</td>
+              <td style={bodyCell}>{row.gotPractical ?? "-"}</td>
               <td style={bodyCell}>{row.gotTotal}</td>
               <td style={bodyCell}>{row.grade}</td>
               <td style={bodyCell}>{row.status}</td>
