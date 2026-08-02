@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { ResultCard } from "@/lib/result/types";
 
 import { Barcode } from "./graphics/barcode";
+import { BiseLogo } from "./graphics/bise-logo";
 import { PhotoFrame } from "./graphics/photo-frame";
 import { QrCode } from "./graphics/qr-code";
 
@@ -133,9 +134,28 @@ export function IdentityPanel({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              position: "relative",
             }}
           >
             <QrCode svg={qrSvg} size={88} />
+            {/* Center crest, as printed on the official card. The QR is
+                generated with error correction H, which tolerates it. */}
+            <span
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: "50%",
+                transform: "translate(-50%, -50%)",
+                display: "grid",
+                placeItems: "center",
+                width: 26,
+                height: 26,
+                borderRadius: 5,
+                background: "rgba(255, 255, 255, 0.92)",
+              }}
+            >
+              <BiseLogo src={result.logoUrl} width={20} height={22} />
+            </span>
           </div>
         </div>
       ) : null}

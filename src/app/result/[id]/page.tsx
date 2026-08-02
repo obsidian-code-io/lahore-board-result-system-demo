@@ -37,7 +37,7 @@ export default async function ResultPage({
     ? await QRCode.toString(result.verifyUrl, {
         type: "svg",
         margin: 0,
-        errorCorrectionLevel: "M",
+        errorCorrectionLevel: "H",
         color: { dark: "#000000", light: "#ffffff" },
       })
     : null;
