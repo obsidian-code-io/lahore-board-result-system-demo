@@ -1,11 +1,7 @@
 import "server-only";
 
 import { BOARD_DEFAULTS } from "./board-defaults";
-import {
-  composeExamTitle,
-  type ExamType,
-  type Level,
-} from "./exam-session";
+import type { Level } from "./exam-session";
 import { mapRecord } from "./map-record";
 import rawRecords from "./results.json";
 import type { RawResultRow } from "./source-types";
@@ -67,46 +63,23 @@ export async function getResultById(id: string): Promise<ResultCard | null> {
 
 export type DeclaredSession = {
   level: Level;
-  examType: ExamType;
   year: string;
   examTitle: string;
 };
 
 export const DECLARED_SESSION: DeclaredSession = {
   level: BOARD_DEFAULTS.level as Level,
-  examType: BOARD_DEFAULTS.examType as ExamType,
   year: BOARD_DEFAULTS.sessionYear,
-  examTitle: composeExamTitle({
-    level: BOARD_DEFAULTS.level as Level,
-    examType: BOARD_DEFAULTS.examType as ExamType,
-    year: BOARD_DEFAULTS.sessionYear,
-  }),
-};
-
-export type SearchQuery = {
-  rollNo: string;
-  level: Level;
-  examType: ExamType;
-  year: string;
+  examTitle: BOARD_DEFAULTS.examTitle,
 };
 
 export type SearchOutcome =
   | { status: "found"; rollNo: string }
-  | { status: "unknown-roll-no" }
-  | { status: "undeclared-session"; declared: DeclaredSession };
+  | { status: "unknown-roll-no" };
 
-export async function findResult(query: SearchQuery): Promise<SearchOutcome> {
-  const sessionMatches =
-    query.level === DECLARED_SESSION.level &&
-    query.examType === DECLARED_SESSION.examType &&
-    query.year === DECLARED_SESSION.year;
-
-  if (!sessionMatches) {
-    return { status: "undeclared-session", declared: DECLARED_SESSION };
-  }
-
-  return BY_ROLL_NO.has(query.rollNo)
-    ? { status: "found", rollNo: query.rollNo }
+export async function findResult(rollNo: string): Promise<SearchOutcome> {
+  return BY_ROLL_NO.has(rollNo)
+    ? { status: "found", rollNo }
     : { status: "unknown-roll-no" };
 }
 

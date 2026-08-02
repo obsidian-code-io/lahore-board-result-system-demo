@@ -6,14 +6,13 @@ import { headerLinkClass, SiteHeader } from "@/components/chrome/site-header";
 import { ResultSearchForm } from "@/components/search/result-search-form";
 import { BOARD_DEFAULTS } from "@/lib/result/board-defaults";
 import { DECLARED_SESSION } from "@/lib/result/data";
-import { examYears, levelSpec } from "@/lib/result/exam-session";
+import { levelSpec } from "@/lib/result/exam-session";
 
 import "./search.css";
 
 const EYEBROW = "text-[0.625rem] font-semibold tracking-[0.16em] uppercase";
 
 export default async function ResultSearchPage() {
-  const years = examYears(DECLARED_SESSION.year);
   const declaredLevel = levelSpec(DECLARED_SESSION.level);
 
   return (
@@ -48,14 +47,7 @@ export default async function ResultSearchPage() {
               >
                 Candidate details
               </h2>
-              <ResultSearchForm
-                years={years}
-                defaults={{
-                  level: DECLARED_SESSION.level,
-                  examType: DECLARED_SESSION.examType,
-                  year: DECLARED_SESSION.year,
-                }}
-              />
+              <ResultSearchForm />
             </div>
           </section>
 

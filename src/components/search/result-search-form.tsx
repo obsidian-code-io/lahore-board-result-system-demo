@@ -3,36 +3,19 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { ArrowRight, LoaderCircle, RefreshCw } from "lucide-react";
 
-import {
-  EXAM_TYPES,
-  LEVELS,
-  type ExamType,
-  type Level,
-} from "@/lib/result/exam-session";
+import { LEVELS } from "@/lib/result/exam-session";
 import { searchResult } from "@/lib/result/search-action";
 import { INITIAL_SEARCH_STATE } from "@/lib/result/search-state";
 import { cn } from "@/lib/utils";
 
-import { describedBy, Field, SelectField, TextField } from "./fields";
+import { describedBy, Field, TextField } from "./fields";
 
 const LABEL =
   "text-bise-ink/75 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase";
 
 const CAPTCHA_HINT = "Not case sensitive. A new code is issued each attempt.";
 
-export type SearchDefaults = {
-  level: Level;
-  examType: ExamType;
-  year: string;
-};
-
-export function ResultSearchForm({
-  years,
-  defaults,
-}: {
-  years: string[];
-  defaults: SearchDefaults;
-}) {
+export function ResultSearchForm() {
   const [state, formAction, pending] = useActionState(
     searchResult,
     INITIAL_SEARCH_STATE,
@@ -65,7 +48,7 @@ export function ResultSearchForm({
     >
       <fieldset className="min-w-0">
         <legend className={cn(LABEL, "mb-2")}>Level</legend>
-        <div className="border-bise-rule/40 bg-bise-paper grid grid-cols-2 gap-1.5 rounded-xl border p-1.5">
+        <div className="border-bise-rule/40 bg-bise-paper grid grid-cols-1 gap-1.5 rounded-xl border p-1.5">
           {LEVELS.map((entry) => (
             <label
               key={entry.value}
@@ -80,7 +63,7 @@ export function ResultSearchForm({
                 type="radio"
                 name="level"
                 value={entry.value}
-                defaultChecked={entry.value === defaults.level}
+                defaultChecked
                 className="sr-only"
               />
               <span className="block text-sm font-semibold">{entry.label}</span>
@@ -114,49 +97,6 @@ export function ResultSearchForm({
           })}
         />
       </Field>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field
-          id="examType"
-          label="Examination"
-          error={state.fieldErrors.examType}
-        >
-          <SelectField
-            id="examType"
-            name="examType"
-            defaultValue={defaults.examType}
-            aria-invalid={Boolean(state.fieldErrors.examType)}
-            aria-describedby={describedBy("examType", {
-              error: state.fieldErrors.examType,
-            })}
-          >
-            {EXAM_TYPES.map((entry) => (
-              <option key={entry.value} value={entry.value}>
-                {entry.label}
-              </option>
-            ))}
-          </SelectField>
-        </Field>
-
-        <Field id="year" label="Session year" error={state.fieldErrors.year}>
-          <SelectField
-            id="year"
-            name="year"
-            defaultValue={defaults.year}
-            className="font-mono"
-            aria-invalid={Boolean(state.fieldErrors.year)}
-            aria-describedby={describedBy("year", {
-              error: state.fieldErrors.year,
-            })}
-          >
-            {years.map((entry) => (
-              <option key={entry} value={entry}>
-                {entry}
-              </option>
-            ))}
-          </SelectField>
-        </Field>
-      </div>
 
       <Field
         id="captcha"

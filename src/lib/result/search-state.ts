@@ -1,9 +1,4 @@
-export type SearchFieldName =
-  | "rollNo"
-  | "level"
-  | "examType"
-  | "year"
-  | "captcha";
+export type SearchFieldName = "rollNo" | "level" | "captcha";
 
 export type SearchState = {
   attempt: number;
