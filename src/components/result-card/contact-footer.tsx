@@ -115,27 +115,27 @@ export function ContactFooter({
       style={{
         position: "absolute",
         left: 0,
-        top: 1060.9,
+        top: 1071,
         width: 794,
-        height: 31.4,
+        height: 27,
         zIndex: 3,
         background: "var(--contact-bg)",
         color: "#ffffff",
-        fontSize: 15,
+        fontSize: 14.5,
         fontWeight: 400,
         lineHeight: 1,
         whiteSpace: "nowrap",
       }}
     >
-      <ContactItem left={26.4} gap={6.8} glyph={<GlobeGlyph />}>
+      <ContactItem left={33} gap={6.8} glyph={<GlobeGlyph />}>
         <WebsiteLabel value={contact.website} />
       </ContactItem>
 
-      <ContactItem left={339} gap={5.7} glyph={<PhoneGlyph />}>
+      <ContactItem left={342} gap={5.7} glyph={<PhoneGlyph />}>
         {contact.phone}
       </ContactItem>
 
-      <ContactItem left={592.5} gap={6.3} glyph={<MailGlyph />}>
+      <ContactItem left={591} gap={6.3} glyph={<MailGlyph />}>
         {contact.email}
       </ContactItem>
     </div>

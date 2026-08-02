@@ -2,8 +2,6 @@
   --ink: #123c8f;
   --ink-deep: #0a2156;
 
-  --rail-top: #0d2c65;
-  --rail-bottom: #1a3d80;
   --navy: #0a3c8d;
   --pill: #163f85;
 
@@ -22,9 +20,9 @@
   --poly-3: #c6d3e5;
   --poly-4: #94abce;
 
-  --gold-hi: #f0c96a;
-  --gold: #d1a347;
-  --gold-lo: #a87418;
+  --rosette-outer: #e08fab;
+  --rosette-middle: #9b8fd6;
+  --rosette-core: #d98aa0;
   --sign-green: #2e8b3d;
 
   --font-doc: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
@@ -48,11 +46,11 @@
 .crest-seal {
   display: grid;
   place-items: center;
-  width: 90px;
-  height: 88px;
-  border-radius: 6px;
+  width: 104px;
+  height: 112px;
+  border-radius: 10px;
   background: #fff;
-  box-shadow: 0 1px 3px rgb(2 23 66 / 35%);
+  box-shadow: 0 1px 4px rgb(2 23 66 / 30%);
 }
 
 .qr-code-slot,

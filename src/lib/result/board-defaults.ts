@@ -12,5 +12,5 @@ export const BOARD_DEFAULTS = {
   logoUrl: "/logo.png",
   photoUrl: "/user.jpeg",
   verifyUrlBase: "https://eportal.biselahore.com/verify",
-  showQr: true,
+  showQr: false,
 } as const;

@@ -5,7 +5,7 @@ const BOARD_LINE: CSSProperties = {
   left: 0,
   width: "100%",
   textAlign: "center",
-  fontSize: 22,
+  fontSize: 24,
   fontWeight: 900,
   color: "var(--ink-deep)",
   letterSpacing: "0.01em",
@@ -35,15 +35,15 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
     <div
       style={{
         position: "absolute",
-        left: 150,
+        left: 23.3,
         top: 0,
-        width: 500,
+        width: 753.6,
         height: 182,
         zIndex: 2,
       }}
     >
-      <div style={{ ...BOARD_LINE, top: 21.9 }}>BOARD OF INTERMEDIATE &amp;</div>
-      <div style={{ ...BOARD_LINE, top: 48.8 }}>SECONDARY EDUCATION</div>
+      <div style={{ ...BOARD_LINE, top: 20.5 }}>BOARD OF INTERMEDIATE &amp;</div>
+      <div style={{ ...BOARD_LINE, top: 46.9 }}>SECONDARY EDUCATION</div>
 
       <div
         style={{
@@ -52,7 +52,7 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
           top: 70.7,
           width: "100%",
           textAlign: "center",
-          fontSize: 42,
+          fontSize: 46,
           fontWeight: 900,
           color: "var(--ink-deep)",
           lineHeight: 1.02,
@@ -73,23 +73,23 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
       <div
         style={{
           position: "absolute",
-          left: 69.75,
-          top: 120,
-          width: 360.5,
-          height: 36,
+          left: 206.8,
+          top: 121.5,
+          width: 340,
+          height: 33.5,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           gap: 16,
           backgroundColor: "var(--pill)",
-          borderRadius: 16,
+          borderRadius: 17,
           border: "2px solid #ffffff",
         }}
       >
         <PillStar />
         <span
           style={{
-            fontSize: 21,
+            fontSize: 20,
             fontWeight: 900,
             color: "#ffffff",
             letterSpacing: "0.22em",
@@ -107,10 +107,10 @@ export function CardHeader({ examTitle }: { examTitle: string }) {
         style={{
           position: "absolute",
           left: 0,
-          top: 159.9,
+          top: 162.5,
           width: "100%",
           textAlign: "center",
-          fontSize: 16,
+          fontSize: 17,
           fontWeight: 900,
           color: "var(--ink-deep)",
           letterSpacing: "0.01em",

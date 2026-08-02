@@ -7,7 +7,7 @@ const CELL_BORDER = "1.5px solid var(--rule)";
 const HEAD_CELL: CSSProperties = {
   background: "var(--navy)",
   color: "#fff",
-  fontSize: 10,
+  fontSize: 11,
   fontWeight: 800,
   textAlign: "center",
   verticalAlign: "middle",
@@ -35,9 +35,9 @@ export function GradeScaleTable({ bands }: { bands: GradeBand[] }) {
     <div
       style={{
         position: "absolute",
-        left: 602.9,
-        top: 825.1,
-        width: 155.8,
+        left: 611,
+        top: 822.6,
+        width: 152.7,
         height: 222.6,
         zIndex: 2,
       }}
@@ -51,11 +51,11 @@ export function GradeScaleTable({ bands }: { bands: GradeBand[] }) {
         }}
       >
         <colgroup>
-          <col style={{ width: 92.6 }} />
-          <col style={{ width: 63.2 }} />
+          <col style={{ width: 90 }} />
+          <col style={{ width: 62.7 }} />
         </colgroup>
         <thead>
-          <tr style={{ height: 31.8 }}>
+          <tr style={{ height: 44 }}>
             <th style={HEAD_CELL}>
               BOUNDRIES OF
               <br />
@@ -70,7 +70,7 @@ export function GradeScaleTable({ bands }: { bands: GradeBand[] }) {
         </thead>
         <tbody>
           {bands.map((band) => (
-            <tr key={band.range} style={{ height: 19.08 }}>
+            <tr key={band.range} style={{ height: 17.86 }}>
               <td style={BODY_CELL}>{band.range}</td>
               <td style={BODY_CELL}>{band.letter}</td>
             </tr>

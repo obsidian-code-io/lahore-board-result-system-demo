@@ -72,7 +72,7 @@ function SecurityNote({ left, label }: { left: number; label: string }) {
         position: "absolute",
         left,
         top: 0,
-        height: 21,
+        bottom: 0,
         display: "flex",
         alignItems: "center",
         gap: 5.5,
@@ -80,7 +80,7 @@ function SecurityNote({ left, label }: { left: number; label: string }) {
       }}
     >
       <StarGlyph />
-      <span style={{ fontSize: 15, fontWeight: 400, lineHeight: 1 }}>
+      <span style={{ fontSize: 14.5, fontWeight: 400, lineHeight: 1 }}>
         {label}
       </span>
     </div>
@@ -94,17 +94,17 @@ export function PageFrame() {
         style={{
           position: "absolute",
           left: 0,
-          top: 1092.3,
+          top: 1098,
           width: 794,
-          height: 30.7,
+          height: 25,
           background: "var(--security-bg)",
           color: "#ffffff",
           zIndex: 4,
         }}
       >
-        <SecurityNote left={23} label="This Document is digitally secured" />
-        <SecurityNote left={513.4} label="Tamper Proof" />
-        <SecurityNote left={632.8} label="Non Transferable" />
+        <SecurityNote left={38} label="This Document is digitally secured" />
+        <SecurityNote left={511.6} label="Tamper Proof" />
+        <SecurityNote left={637} label="Non Transferable" />
       </div>
 
       <EdgeBand left={0} width={23.3} background="var(--frame-left)" flip />

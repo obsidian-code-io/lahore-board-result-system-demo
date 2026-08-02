@@ -76,6 +76,7 @@ function toSubjectRow(
     maxTotal,
     gotTheory1,
     gotTheory2,
+    gotPractical: spec.practical === null ? null : gotPractical,
     gotTotal,
     grade: gradeForPercentage(percentage),
     status: isPass(percentage) ? "PASS" : "FAIL",

@@ -4,9 +4,9 @@ import { CandidateTable } from "./candidate-table";
 import { CardHeader } from "./card-header";
 import { ContactFooter } from "./contact-footer";
 import { GradeScaleTable } from "./grade-scale-table";
+import { BiseLogo } from "./graphics/bise-logo";
 import { Guilloche } from "./graphics/guilloche";
 import { IdentityPanel } from "./identity-panel";
-import { LeftRail } from "./left-rail";
 import { MarksTable } from "./marks-table";
 import { PageFrame } from "./page-frame";
 import { PolyBackground } from "./poly-background";
@@ -33,22 +33,28 @@ export function ResultCardSheet({
       <div
         style={{
           position: "absolute",
-          left: 432,
-          top: 851,
-          width: 170,
-          height: 170,
+          left: 423,
+          top: 854,
+          width: 208,
+          height: 208,
           zIndex: 1,
           pointerEvents: "none",
         }}
       >
-        <Guilloche size={170} />
+        <Guilloche
+          size={208}
+          outerStroke="var(--rosette-outer)"
+          middleStroke="var(--rosette-middle)"
+          coreStroke="var(--rosette-core)"
+        />
       </div>
 
-      <LeftRail
-        logoUrl={result.logoUrl}
-        sessionYear={result.sessionYear}
-        result={result.result}
-      />
+      <div style={{ position: "absolute", left: 42, top: 32, zIndex: 2 }}>
+        <span className="crest-seal">
+          <BiseLogo src={result.logoUrl} width={88} height={96} />
+        </span>
+      </div>
+
       <CardHeader examTitle={result.examTitle} />
       <CandidateTable result={result} />
       <IdentityPanel result={result} showQr={showQr} qrSvg={qrSvg} />

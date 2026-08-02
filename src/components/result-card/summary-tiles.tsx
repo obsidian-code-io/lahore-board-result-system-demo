@@ -11,13 +11,13 @@ import {
   TotalMarksIcon,
 } from "./graphics/tile-icons";
 
-const TILE_WIDTHS = [115.5, 115.5, 92.3, 92.3, 130.2, 120.9];
+const TILE_WIDTHS = [122.9, 122.9, 98.2, 98.2, 138.5, 129.6];
 const TILE_GAPS = [3.9, 5.4, 5.4, 4.7, 5.4];
 
 const TILE: CSSProperties = {
   flexGrow: 0,
   flexShrink: 0,
-  height: 100.9,
+  height: 99,
   background: "#fff",
   border: "2px solid var(--rule-tile)",
   borderRadius: 6,
@@ -44,7 +44,7 @@ const GLYPH: CSSProperties = {
 };
 
 const VALUE: CSSProperties = {
-  fontSize: 25,
+  fontSize: 26,
   fontWeight: 900,
   color: "var(--ink-deep)",
   lineHeight: 1,
@@ -65,10 +65,10 @@ export function SummaryTiles({ result }: { result: ResultCard }) {
     <div
       style={{
         position: "absolute",
-        left: 32.6,
-        top: 699.6,
-        width: 691.6,
-        height: 100.9,
+        left: 31.8,
+        top: 692,
+        width: 735.1,
+        height: 99,
         zIndex: 2,
         display: "flex",
       }}
