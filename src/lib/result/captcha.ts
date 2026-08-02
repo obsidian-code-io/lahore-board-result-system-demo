@@ -136,12 +136,15 @@ export function renderCaptchaSvg(code: string): string {
     .map((char, index) => glyph(char, index))
     .join("");
 
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" ` +
-    `viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Security code">` +
-    `<rect width="${WIDTH}" height="${HEIGHT}" fill="#eef3fa"/>` +
-    noise() +
-    glyphs +
-    `</svg>`
-  );
+  // Assembled via join() instead of `template` + `template`: the production
+  // minifier constant-folds adjacent template literals whose interpolations
+  // are all compile-time constants and drops the static text after the last
+  // interpolation, emitting unparseable SVG (broken security image).
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Security code">`,
+    `<rect width="${WIDTH}" height="${HEIGHT}" fill="#eef3fa"/>`,
+    noise(),
+    glyphs,
+    "</svg>",
+  ].join("");
 }
