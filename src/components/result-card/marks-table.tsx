@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import type { SubjectRow } from "@/lib/result/types";
+import type { PassFail, SubjectRow } from "@/lib/result/types";
 
 const COLUMN_WIDTHS = [
   42.6, 159, 54.2, 58.1, 48.9, 44.2, 58.1, 54.3, 50.4, 43, 62, 60.3,
@@ -30,9 +30,11 @@ function bodyMetrics(rowCount: number) {
 }
 
 const CELL_BORDER = "1.5px solid var(--rule)";
+/** --rule on --navy is nearly the same colour, so header rules must be light to read. */
+const HEAD_BORDER = "1.5px solid #fff";
 
 const HEAD_CELL: CSSProperties = {
-  border: CELL_BORDER,
+  border: HEAD_BORDER,
   background: "var(--navy)",
   color: "#fff",
   padding: 0,
@@ -69,7 +71,40 @@ const SUBJECT_CELL: CSSProperties = {
   textOverflow: "clip",
 };
 
-export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
+/** The summary row closing the table: bold navy on white, same rules as the body. */
+const GRAND_TOTAL_ROW_HEIGHT = 17;
+
+const TOTAL_CELL: CSSProperties = {
+  border: CELL_BORDER,
+  color: "var(--ink)",
+  padding: 0,
+  fontSize: 12,
+  fontWeight: 700,
+  lineHeight: 1,
+  textAlign: "center",
+  verticalAlign: "middle",
+  whiteSpace: "nowrap",
+};
+
+export type MarksTotals = {
+  totalMarks: number;
+  obtainedMarks: number;
+  grade: string;
+  result: PassFail;
+};
+
+/** The grand-total row prints "Pass"/"Fail", not the SHOUTED per-subject status. */
+function titleCase(value: PassFail): string {
+  return value.charAt(0) + value.slice(1).toLowerCase();
+}
+
+export function MarksTable({
+  subjects,
+  totals,
+}: {
+  subjects: SubjectRow[];
+  totals: MarksTotals;
+}) {
   const { rowHeight, fontSize } = bodyMetrics(subjects.length);
   const bodyCell: CSSProperties = { ...BODY_CELL, fontSize };
   const subjectCell: CSSProperties = { ...SUBJECT_CELL, fontSize };
@@ -81,7 +116,7 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
         left: 31.8,
         top: 512.1,
         width: 735.1,
-        height: 163.5,
+        height: 163.5 + GRAND_TOTAL_ROW_HEIGHT,
         zIndex: 2,
       }}
     >
@@ -108,7 +143,7 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
               Subject
             </th>
             <th colSpan={4} style={HEAD_CELL}>
-              Subject
+              Total Marks
             </th>
             <th colSpan={4} style={HEAD_CELL}>
               Obtained Marks
@@ -148,6 +183,21 @@ export function MarksTable({ subjects }: { subjects: SubjectRow[] }) {
               <td style={bodyCell}>{row.status}</td>
             </tr>
           ))}
+
+          {/* Column spans mirror the header groups: 2 label + 4 max + 4 obtained + 2. */}
+          <tr style={{ height: GRAND_TOTAL_ROW_HEIGHT }}>
+            <td colSpan={2} style={TOTAL_CELL}>
+              Grand Total
+            </td>
+            <td colSpan={4} style={TOTAL_CELL}>
+              {totals.totalMarks}
+            </td>
+            <td colSpan={4} style={TOTAL_CELL}>
+              {totals.obtainedMarks}
+            </td>
+            <td style={TOTAL_CELL}>{totals.grade}</td>
+            <td style={TOTAL_CELL}>{titleCase(totals.result)}</td>
+          </tr>
         </tbody>
       </table>
     </div>

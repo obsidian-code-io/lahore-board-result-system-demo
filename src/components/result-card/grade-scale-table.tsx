@@ -3,15 +3,19 @@ import type { CSSProperties } from "react";
 import type { GradeBand } from "@/lib/result/types";
 
 const CELL_BORDER = "1.5px solid var(--rule)";
+/** --rule on --navy is nearly the same colour, so header rules must be light to read. */
+const HEAD_BORDER = "1.5px solid #fff";
 
 const HEAD_CELL: CSSProperties = {
   background: "var(--navy)",
   color: "#fff",
-  fontSize: 11,
+  // 11px/800 renders "BOUNDRIES OF" at ~88px inside a 90px cell, leaving no visible gap
+  // either side of the divider; 9.5 restores the reference's breathing room.
+  fontSize: 9.5,
   fontWeight: 800,
   textAlign: "center",
   verticalAlign: "middle",
-  border: CELL_BORDER,
+  border: HEAD_BORDER,
   lineHeight: 1.35,
   padding: 0,
   whiteSpace: "nowrap",
@@ -36,7 +40,7 @@ export function GradeScaleTable({ bands }: { bands: GradeBand[] }) {
       style={{
         position: "absolute",
         left: 611,
-        top: 822.6,
+        top: 866,
         width: 152.7,
         height: 222.6,
         zIndex: 2,

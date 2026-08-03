@@ -2,17 +2,17 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { BiseLogo } from "@/components/result-card/graphics/bise-logo";
-import { Guilloche } from "@/components/result-card/graphics/guilloche";
+import { Rosette } from "@/components/result-card/graphics/rosette";
 import { BOARD_DEFAULTS } from "@/lib/result/board-defaults";
 
 export function SiteHeader({ action }: { action?: ReactNode }) {
   return (
     <header className="search-masthead bg-bise-abyss relative isolate overflow-hidden">
       <div
-        className="pointer-events-none absolute -top-32 -right-24 hidden opacity-45 sm:block"
+        className="pointer-events-none absolute -top-8 -right-8 hidden opacity-80 sm:block"
         aria-hidden="true"
       >
-        <Guilloche size={460} />
+        <Rosette width={220} />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-5 pt-5 pb-14 sm:px-8 sm:pt-6">
