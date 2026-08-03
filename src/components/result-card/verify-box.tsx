@@ -4,7 +4,7 @@ export function VerifyBox({ steps }: { steps: string[] }) {
       style={{
         position: "absolute",
         left: 31.8,
-        top: 972.6,
+        top: 950,
         width: 172,
         height: 84.5,
         zIndex: 2,

@@ -8,8 +8,6 @@ export const BOARD_DEFAULTS = {
   institute: "Govt. High School, Lahore",
   dateOfIssue: "06 Aug 2026",
   passingCriteria: "33%",
-  logoUrl: "/logo.png",
-  photoUrl: "/user.jpeg",
   verifyUrlBase: "https://eportal.biselahore.com/verify",
   showQr: true,
 } as const;

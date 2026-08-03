@@ -63,7 +63,7 @@ export default async function ResultPage({
   return (
     <main className="result-stage">
       <div className="result-stage-inner">
-        <PrintToolbar />
+        <PrintToolbar rollNo={result.rollNo} name={result.name} />
         <ResultCardSheet result={result} showQr={showQr} qrSvg={qrSvg} />
       </div>
     </main>

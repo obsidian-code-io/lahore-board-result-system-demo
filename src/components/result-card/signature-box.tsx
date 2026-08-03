@@ -16,9 +16,9 @@ export function SignatureBox() {
       style={{
         position: "absolute",
         left: 208,
-        top: 927,
+        top: 944,
         width: 227,
-        height: 130,
+        height: 118,
         zIndex: 2,
         background: "#fff",
         border: "1.5px solid var(--rule-tile)",
@@ -27,10 +27,12 @@ export function SignatureBox() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: "4px 6px",
+        // 65px of signature + three text lines needs all 115px the border-box leaves,
+        // so the vertical padding goes; the artwork's own transparent margin supplies it.
+        padding: "0 6px",
       }}
     >
-      <SignatureMark width={140} height={52} />
+      <SignatureMark width={175} height={65} />
 
       <div
         style={{

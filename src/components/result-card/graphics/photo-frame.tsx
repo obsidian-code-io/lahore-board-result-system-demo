@@ -120,6 +120,11 @@ function PortraitPlaceholder({ alt }: { alt: string }) {
   );
 }
 
+/**
+ * Unlike the rest of the card artwork this stays an `<img>`: it carries the candidate's
+ * name as alt text, which a CSS background would throw away. The file is still served
+ * only through the guarded `/media` route, never from `public/`.
+ */
 export function PhotoFrame({
   src,
   alt,

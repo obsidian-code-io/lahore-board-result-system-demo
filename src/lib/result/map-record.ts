@@ -118,8 +118,6 @@ export function mapRecord(raw: RawResultRow): ResultCard {
     institute: BOARD_DEFAULTS.institute,
     examTitle: BOARD_DEFAULTS.examTitle,
     sessionYear: BOARD_DEFAULTS.sessionYear,
-    logoUrl: BOARD_DEFAULTS.logoUrl,
-    photoUrl: BOARD_DEFAULTS.photoUrl,
 
     barcodeValue: `${regPrefix}-${rollNo}`,
     verifyUrl: `${BOARD_DEFAULTS.verifyUrlBase}/${rollNo}`,
