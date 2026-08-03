@@ -36,9 +36,6 @@ export type ResultCard = {
   examTitle: string;
   sessionYear: string;
 
-  logoUrl: string;
-  photoUrl: string;
-
   barcodeValue: string;
   verifyUrl: string;
   dateOfIssue: string;

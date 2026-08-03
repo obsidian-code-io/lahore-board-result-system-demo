@@ -43,7 +43,7 @@ export function ResultCardSheet({
 
       <div style={{ position: "absolute", left: 42, top: 32, zIndex: 2 }}>
         <span className="crest-seal">
-          <BiseLogo src={result.logoUrl} width={88} height={96} />
+          <BiseLogo width={88} height={96} />
         </span>
       </div>
 

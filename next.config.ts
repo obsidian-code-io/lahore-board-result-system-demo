@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  // The card's security artwork lives in `assets/`, not `public/`, so that it is never
+  // statically served. Nothing `import`s those files, so the tracer cannot see them —
+  // they have to be named explicitly or the standalone build ships without them.
+  outputFileTracingIncludes: {
+    "/": ["./assets/**/*"],
+    "/**": ["./assets/**/*"],
+  },
 };
 
 export default nextConfig;

@@ -1,3 +1,5 @@
+import { protectedAssetUrl } from "@/lib/media/protected-assets";
+
 /**
  * The low-poly triangle band behind the card header, supplied as artwork rather than
  * drawn in code. Placed as-is: no filter, no tint, no recolouring.
@@ -7,6 +9,8 @@
  * right — rendering it at full card width left a visible gap on one side only. The file
  * has been trimmed to its true content bounding box (1075x243 -> 1024x187) so a single
  * uniform width scale now reaches both edges evenly; the artwork itself is unchanged.
+ *
+ * Painted as a background rather than an `<img>` — see the note in `rosette.tsx`.
  */
 const NATURAL_WIDTH = 1024;
 const NATURAL_HEIGHT = 187;
@@ -22,15 +26,16 @@ export function HeaderPolygons({
   const height = Math.round((width * NATURAL_HEIGHT) / NATURAL_WIDTH);
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- fixed-size print artwork, not a responsive image
-    <img
-      src="/header.png"
-      alt=""
+    <div
       aria-hidden="true"
-      width={width}
-      height={height}
       className={className}
-      style={{ display: "block", width, height }}
+      style={{
+        width,
+        height,
+        backgroundImage: `url("${protectedAssetUrl("header-band")}")`,
+        backgroundSize: "100% 100%",
+        backgroundRepeat: "no-repeat",
+      }}
     />
   );
 }

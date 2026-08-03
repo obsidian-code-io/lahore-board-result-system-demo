@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { protectedAssetUrl } from "@/lib/media/protected-assets";
 import type { ResultCard } from "@/lib/result/types";
 
 import { Barcode } from "./graphics/barcode";
@@ -154,7 +155,7 @@ export function IdentityPanel({
                 background: "rgba(255, 255, 255, 0.92)",
               }}
             >
-              <BiseLogo src={result.logoUrl} width={20} height={22} />
+              <BiseLogo width={20} height={22} />
             </span>
           </div>
         </div>
@@ -162,7 +163,7 @@ export function IdentityPanel({
 
       <div style={{ marginTop: GAP_AFTER_QR_BLOCK, flexShrink: 0, display: "flex" }}>
         <PhotoFrame
-          src={result.photoUrl}
+          src={protectedAssetUrl("candidate-photo")}
           alt={result.name}
           width={149.6}
           height={166}

@@ -1,9 +1,13 @@
+import { protectedAssetUrl } from "@/lib/media/protected-assets";
+
 /**
  * The blue wave in the sheet's bottom-left corner, supplied as artwork rather than
  * drawn in code. Placed as-is: no filter, no tint, no recolouring.
+ *
+ * Painted as a background rather than an `<img>` — see the note in `rosette.tsx`.
  */
 
-/** Natural size of public/footer.png. */
+/** Natural size of assets/footer.png. */
 const NATURAL_WIDTH = 512;
 const NATURAL_HEIGHT = 297;
 
@@ -18,15 +22,16 @@ export function FooterWave({
   const height = Math.round((width * NATURAL_HEIGHT) / NATURAL_WIDTH);
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- fixed-size print artwork, not a responsive image
-    <img
-      src="/footer.png"
-      alt=""
+    <div
       aria-hidden="true"
-      width={width}
-      height={height}
       className={className}
-      style={{ display: "block", width, height }}
+      style={{
+        width,
+        height,
+        backgroundImage: `url("${protectedAssetUrl("footer-wave")}")`,
+        backgroundSize: "100% 100%",
+        backgroundRepeat: "no-repeat",
+      }}
     />
   );
 }
